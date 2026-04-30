@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Peacekeeping Intelligence App — UN 2.0 Awards 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --un:#0072BC;--un-d:#004f84;--un-l:#009EDB;--un-p:#E3F2FB;
+  --navy:#1A2744;--navy-l:#2C3E6B;
+  --amb:#D97706;--amb-bg:#FFFBEB;--amb-b:rgba(217,119,6,.25);
+  --red:#B91C1C;--red-bg:#FEF2F2;--red-b:rgba(185,28,28,.25);
+  --grn:#15803D;--grn-bg:#F0FDF4;--grn-b:rgba(21,128,61,.2);
+  --pur:#7C3AED;--pur-bg:#F5F3FF;--pur-b:rgba(124,58,237,.2);
+  --bg:#EEF2F7;--white:#FFFFFF;
+  --txt:#1E293B;--mut:#64748B;--bdr:#CBD5E1;
+  --r:8px;--sh:0 1px 3px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.05);
+  --sh2:0 8px 24px rgba(0,0,0,.13);--sh3:0 20px 60px rgba(0,0,0,.18);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);font-size:15px;line-height:1.6}
+
+/* ── NAV ─────────────────────────────────────────────────────── */
+#topnav{position:sticky;top:0;z-index:200;background:rgba(26,39,68,.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 28px;height:48px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.nav-seal{width:28px;height:28px;border-radius:50%;background:var(--un);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.nav-name{font-size:11px;font-weight:700;color:rgba(255,255,255,.8);letter-spacing:.04em;text-transform:uppercase}
+.nav-links{display:flex;gap:4px;overflow-x:auto}
+.nav-links a{color:rgba(255,255,255,.5);font-size:10px;font-weight:600;text-decoration:none;padding:5px 10px;border-radius:4px;white-space:nowrap;transition:.15s;letter-spacing:.02em;text-transform:uppercase}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-award{display:flex;align-items:center;gap:6px;background:rgba(217,119,6,.18);border:1px solid rgba(217,119,6,.35);border-radius:100px;padding:4px 12px;font-size:9px;font-weight:700;color:#FCD34D;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
+
+/* ── LAYOUT ──────────────────────────────────────────────────── */
+.section{padding:72px 28px}
+.section.dark{background:linear-gradient(138deg,#0d1f40 0%,#1a2744 42%,#0060a8 82%,#009EDB 100%);color:#fff}
+.section.light{background:#fff}
+.section.tint{background:var(--bg)}
+.section.navy{background:var(--navy);color:#fff}
+.inner{max-width:1120px;margin:0 auto}
+
+/* ── HERO ────────────────────────────────────────────────────── */
+#hero{padding:90px 28px 80px;background:linear-gradient(138deg,#0d1f40 0%,#1a2744 38%,#0060a8 72%,#009EDB 100%);color:#fff;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;top:-120px;right:-80px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,158,219,.18) 0%,transparent 65%);pointer-events:none}
+#hero::after{content:'';position:absolute;bottom:-80px;left:-40px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,114,188,.14) 0%,transparent 65%);pointer-events:none}
+.hero-inner{max-width:1120px;margin:0 auto;position:relative;z-index:1}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.hb{display:inline-flex;align-items:center;gap:6px;border-radius:100px;padding:5px 14px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border:1px solid}
+.hb-award{background:rgba(217,119,6,.18);border-color:rgba(252,211,77,.35);color:#FCD34D}
+.hb-entity{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.85)}
+.hb-pilot{background:rgba(21,128,61,.2);border-color:rgba(74,222,128,.3);color:#86EFAC}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(0,158,219,.85);margin-bottom:14px}
+.hero-h1{font-family:'Newsreader',Georgia,serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:500;line-height:1.08;margin-bottom:18px;letter-spacing:-.025em}
+.hero-h1 em{font-style:italic;color:rgba(0,158,219,.9)}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.65);line-height:1.7;max-width:62ch;margin-bottom:36px}
+.hero-sub b{color:rgba(255,255,255,.9)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:52px}
+.cta-pri{display:inline-flex;align-items:center;gap:7px;background:var(--un);color:#fff;padding:12px 24px;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;letter-spacing:.02em;box-shadow:0 4px 20px rgba(0,114,188,.5);transition:.2s}
+.cta-pri:hover{background:var(--un-d);transform:translateY(-1px)}
+.cta-sec{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;padding:12px 24px;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;transition:.2s}
+.cta-sec:hover{background:rgba(255,255,255,.18)}
+.hero-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:rgba(255,255,255,.1);border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.hs{background:rgba(255,255,255,.06);padding:20px 16px;text-align:center}
+.hs-n{font-family:'Newsreader',Georgia,serif;font-size:2.4rem;font-weight:600;color:#fff;line-height:1;margin-bottom:5px}
+.hs-l{font-size:9px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.07em;line-height:1.4}
+
+/* ── QUINTET BANNER ──────────────────────────────────────────── */
+#quintet{padding:0 28px}
+.quintet-wrap{max-width:1120px;margin:-32px auto 0;position:relative;z-index:10}
+.quintet-bar{background:#fff;border-radius:12px;box-shadow:var(--sh3);border:1px solid var(--bdr);display:grid;grid-template-columns:repeat(5,1fr)}
+.qp{padding:18px 14px;text-align:center;border-right:1px solid var(--bdr);position:relative}
+.qp:last-child{border-right:none}
+.qp-dot{width:10px;height:10px;border-radius:50%;margin:0 auto 8px;flex-shrink:0}
+.qp-label{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+.qp-desc{font-size:9px;color:var(--mut);line-height:1.45}
+.qp-check{position:absolute;top:10px;right:10px;font-size:11px}
+
+/* ── TYPOGRAPHY ──────────────────────────────────────────────── */
+.sec-ey{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--un-l);margin-bottom:8px}
+.sec-ey.dark-ey{color:rgba(0,158,219,.85)}
+.sec-h{font-family:'Newsreader',Georgia,serif;font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.14;color:var(--navy);margin-bottom:12px}
+.sec-h.on-dark{color:#fff}
+.sec-lead{font-size:15px;color:var(--mut);line-height:1.7;max-width:70ch;margin-bottom:36px}
+.sec-lead.on-dark{color:rgba(255,255,255,.62)}
+.sec-lead b{color:var(--txt)}
+.sec-lead.on-dark b{color:rgba(255,255,255,.9)}
+
+/* ── CARDS ───────────────────────────────────────────────────── */
+.card{background:#fff;border-radius:var(--r);border:1px solid var(--bdr);padding:20px;box-shadow:var(--sh)}
+.card.accent-l{border-left:4px solid var(--un)}
+.card.accent-grn{border-left:4px solid var(--grn)}
+.card.accent-amb{border-left:4px solid var(--amb)}
+.card.accent-pur{border-left:4px solid var(--pur)}
+.card.tinted{background:var(--un-p);border-color:rgba(0,114,188,.2)}
+.ct{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.3}
+.cb{font-size:12px;color:var(--mut);line-height:1.6}
+.cb b{color:var(--txt)}
+
+/* ── GRIDS ───────────────────────────────────────────────────── */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+
+/* ── BIG STATS ───────────────────────────────────────────────── */
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.ig{background:#fff;border-radius:12px;border:1px solid var(--bdr);padding:24px 20px;box-shadow:var(--sh);text-align:center;position:relative;overflow:hidden}
+.ig::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.ig.c-un::before{background:var(--un)}
+.ig.c-grn::before{background:var(--grn)}
+.ig.c-amb::before{background:var(--amb)}
+.ig.c-pur::before{background:var(--pur)}
+.ig-n{font-family:'Newsreader',Georgia,serif;font-size:3rem;font-weight:600;line-height:1;margin-bottom:6px;color:var(--navy)}
+.ig-u{font-size:11px;font-weight:700;color:var(--un);font-family:'JetBrains Mono',monospace}
+.ig-l{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:5px;line-height:1.4}
+
+/* ── COMPONENT CARDS ─────────────────────────────────────────── */
+.comp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.comp{background:#fff;border-radius:10px;border:1px solid var(--bdr);padding:18px 16px;box-shadow:var(--sh);transition:.2s;position:relative}
+.comp:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.comp-icon{font-size:28px;margin-bottom:10px;line-height:1}
+.comp-name{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--un-l);margin-bottom:4px}
+.comp-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.3}
+.comp-desc{font-size:11px;color:var(--mut);line-height:1.55}
+.comp-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.comp-tag{font-size:8px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:100px;background:var(--un-p);color:var(--un-d)}
+
+/* ── MODULE ROWS ─────────────────────────────────────────────── */
+.mod-row{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start;padding:28px 0;border-bottom:1px solid var(--bdr)}
+.mod-row:last-child{border-bottom:none}
+.mod-row.flip{grid-template-columns:1fr 260px}
+.mod-left{}
+.mod-icon-wrap{width:52px;height:52px;border-radius:12px;background:var(--un-p);border:1px solid rgba(0,114,188,.2);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px}
+.mod-num{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--un-l);margin-bottom:4px}
+.mod-title{font-family:'Newsreader',Georgia,serif;font-size:1.3rem;color:var(--navy);margin-bottom:8px;line-height:1.2}
+.mod-lead{font-size:12px;color:var(--mut);line-height:1.6;margin-bottom:12px}
+.mod-chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:9px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:100px;border:1px solid}
+.chip-un{background:var(--un-p);border-color:rgba(0,114,188,.2);color:var(--un-d)}
+.chip-grn{background:var(--grn-bg);border-color:var(--grn-b);color:var(--grn)}
+.chip-amb{background:var(--amb-bg);border-color:var(--amb-b);color:#92400E}
+.chip-pur{background:var(--pur-bg);border-color:var(--pur-b);color:var(--pur)}
+.mod-right{display:flex;flex-direction:column;gap:8px}
+.mod-card{background:var(--bg);border:1px solid var(--bdr);border-radius:7px;padding:12px 14px;font-size:11px;color:var(--txt);line-height:1.55}
+.mod-card b{color:var(--navy);display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px;font-weight:700}
+
+/* ── REPLICATION ─────────────────────────────────────────────── */
+.rep-tier{background:#fff;border-radius:10px;border:1px solid var(--bdr);overflow:hidden;box-shadow:var(--sh);margin-bottom:12px}
+.rep-head{padding:14px 18px;display:flex;align-items:center;gap:10px}
+.rep-phase{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:100px;flex-shrink:0}
+.rep-body{padding:10px 18px 16px;display:flex;flex-wrap:wrap;gap:7px}
+.rep-tag{font-size:10px;font-weight:600;background:var(--bg);border:1px solid var(--bdr);border-radius:5px;padding:4px 10px;color:var(--txt)}
+
+/* ── QUOTE ───────────────────────────────────────────────────── */
+.pull-quote{font-family:'Newsreader',Georgia,serif;font-size:1.5rem;font-style:italic;line-height:1.55;color:var(--navy);border-left:4px solid var(--un);padding:16px 24px;background:var(--un-p);border-radius:0 8px 8px 0;margin:28px 0}
+.pull-quote.on-dark{color:rgba(255,255,255,.9);background:rgba(255,255,255,.07);border-left-color:var(--un-l)}
+
+/* ── CHECKLIST ───────────────────────────────────────────────── */
+.chklist{display:flex;flex-direction:column;gap:8px}
+.chk-row{display:flex;gap:10px;align-items:flex-start}
+.chk-i{font-size:14px;flex-shrink:0;margin-top:1px}
+.chk-t{font-size:12px;color:var(--txt);line-height:1.5}
+.chk-t b{color:var(--navy)}
+
+/* ── NOTICE ──────────────────────────────────────────────────── */
+.notice{display:flex;gap:10px;padding:12px 16px;border-radius:6px;font-size:12px;margin:10px 0}
+.notice.un{background:var(--un-p);border:1px solid rgba(0,114,188,.18)}
+.notice.grn{background:var(--grn-bg);border:1px solid var(--grn-b)}
+.notice.amb{background:var(--amb-bg);border:1px solid var(--amb-b)}
+.notice.pur{background:var(--pur-bg);border:1px solid var(--pur-b)}
+.n-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+.n-title{font-weight:700;color:var(--txt);margin-bottom:2px;font-size:11px}
+.n-body{color:var(--mut);line-height:1.5}
+.n-body b{color:var(--txt)}
+
+/* ── MILESTONES ──────────────────────────────────────────────── */
+.milestone-row{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--bdr)}
+.milestone-row:last-child{border-bottom:none}
+.ms-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0;margin-top:2px}
+.ms-body{flex:1}
+.ms-period{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.ms-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.ms-desc{font-size:11px;color:var(--mut);line-height:1.5}
+
+/* ── TEAM ────────────────────────────────────────────────────── */
+.team-card{background:#fff;border-radius:14px;border:1px solid var(--bdr);padding:28px 24px;box-shadow:var(--sh);display:flex;gap:20px;align-items:flex-start}
+.team-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:top center;flex-shrink:0;border:3px solid var(--un-p)}
+.team-initials{width:88px;height:88px;border-radius:50%;background:var(--un-p);border:3px solid rgba(0,114,188,.3);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--un-d);flex-shrink:0}
+.team-name{font-family:'Newsreader',Georgia,serif;font-size:1.3rem;color:var(--navy);margin-bottom:3px}
+.team-role{font-size:11px;font-weight:700;color:var(--un-l);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.team-bio{font-size:12px;color:var(--mut);line-height:1.65;margin-bottom:12px}
+.team-li{display:inline-flex;align-items:center;gap:6px;background:#0a66c2;color:#fff;padding:5px 12px;border-radius:5px;font-size:10px;font-weight:700;text-decoration:none}
+
+/* ── LINKS DIRECTORY ─────────────────────────────────────────── */
+.link-row{display:grid;grid-template-columns:160px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--bdr);border-radius:7px;padding:14px 16px;box-shadow:var(--sh);margin-bottom:8px}
+.lr-cat{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:3px}
+.lr-name{font-size:12px;font-weight:700;color:var(--navy);line-height:1.3}
+.lr-desc{font-size:11px;color:var(--mut);line-height:1.5}
+.lr-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:5px;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap;color:#fff}
+
+/* ── FOOTER ──────────────────────────────────────────────────── */
+#footer{background:var(--navy);padding:36px 28px;text-align:center;color:rgba(255,255,255,.4);font-size:11px;line-height:1.8}
+#footer b{color:rgba(255,255,255,.7)}
+#footer a{color:rgba(0,158,219,.7);text-decoration:none}
+
+/* ── UTILS ───────────────────────────────────────────────────── */
+.pill{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:100px;font-size:9px;font-weight:700;letter-spacing:.04em}
+.pill-un{background:var(--un-p);color:var(--un-d)}
+.pill-grn{background:var(--grn-bg);color:var(--grn);border:1px solid var(--grn-b)}
+.pill-amb{background:var(--amb-bg);color:#92400E;border:1px solid var(--amb-b)}
+.pill-pur{background:var(--pur-bg);color:var(--pur);border:1px solid var(--pur-b)}
+.divider{height:1px;background:var(--bdr);margin:24px 0}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+@media(max-width:900px){
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .quintet-bar{grid-template-columns:1fr 1fr}
+  .comp-grid,.g3,.g4,.g5{grid-template-columns:1fr 1fr}
+  .impact-grid{grid-template-columns:1fr 1fr}
+  .mod-row,.mod-row.flip{grid-template-columns:1fr}
+  .link-row{grid-template-columns:1fr auto}
+  .lr-cat,.lr-name{display:inline-block}
+  .team-card{flex-direction:column}
+}
+@media(max-width:600px){
+  .hero-stats,.quintet-bar,.comp-grid,.g2,.g3,.g4,.g5,.impact-grid{grid-template-columns:1fr}
+  .hero-h1{font-size:2rem}
+  .section{padding:48px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ──────────────────────────────────────────────────── -->
+<nav id="topnav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">
+      <div class="nav-seal">UN</div>
+      <div class="nav-name">Peacekeeping Intelligence App</div>
+    </a>
+    <div class="nav-links">
+      <a href="#problem">Challenge</a>
+      <a href="#solution">Solution</a>
+      <a href="#components">Who It Serves</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#impact">Impact</a>
+      <a href="#scale">Scale</a>
+      <a href="#team">Team</a>
+      <a href="#links">Links</a>
+    </div>
+    <div class="nav-award">⭐ UN 2.0 Awards 2026</div>
+  </div>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badges">
+      <span class="hb hb-award">⭐ UN 2.0 Awards — Innovation Submission 2026</span>
+      <span class="hb hb-entity">UN DPO · UNMISS</span>
+      <span class="hb hb-pilot">✓ Operational Pilot — South Sudan</span>
+    </div>
+    <div class="hero-eyebrow">Initiative name</div>
+    <h1 class="hero-h1">Peacekeeping<br><em>Intelligence App</em></h1>
+    <p class="hero-sub">
+      An AI-powered, officer-supervised intelligence platform that transforms raw peacekeeping field reports into <b>structured analysis, automated maps, and predictive early warning</b> — in minutes, not hours. Built by UNMISS for the UN peacekeeping system, designed to replicate across every mission and agency.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://unmiss-human-rights.github.io/unmiss-intelligence-slides/" target="_blank" rel="noopener" class="cta-pri">📊 View Full Presentation →</a>
+      <a href="https://deepwiki.com/MafiAtUN/unmiss-intelligence" target="_blank" rel="noopener" class="cta-sec">📖 Technical Documentation</a>
+      <a href="https://github.com/unmiss-human-rights/unmiss_gis_intelligence" target="_blank" rel="noopener" class="cta-sec">🔗 GitHub Repository</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n">5</div><div class="hs-l">Integrated AI modules</div></div>
+      <div class="hs"><div class="hs-n">7+</div><div class="hs-l">UN components served</div></div>
+      <div class="hs"><div class="hs-n">78+</div><div class="hs-l">Counties under early warning</div></div>
+      <div class="hs"><div class="hs-n">~80%</div><div class="hs-l">Time saved on SitRep QC</div></div>
+      <div class="hs"><div class="hs-n">0</div><div class="hs-l">Sensitive data leaves mission</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── UN 2.0 QUINTET BANNER ───────────────────────────────────────── -->
+<div id="quintet" style="background:var(--bg);padding:0 28px 48px">
+  <div class="quintet-wrap">
+    <div class="quintet-bar">
+      <div class="qp">
+        <div class="qp-dot" style="background:#0072BC"></div>
+        <div class="qp-label">Data</div>
+        <div class="qp-desc">Structured incident database, county risk scoring, ACLED integration</div>
+        <div class="qp-check">✅</div>
+      </div>
+      <div class="qp">
+        <div class="qp-dot" style="background:#009EDB"></div>
+        <div class="qp-label">Digital</div>
+        <div class="qp-desc">AI platform, automated maps, digital QC workflows — fully local</div>
+        <div class="qp-check">✅</div>
+      </div>
+      <div class="qp">
+        <div class="qp-dot" style="background:#7C3AED"></div>
+        <div class="qp-label">Innovation</div>
+        <div class="qp-desc">First systematic ML early warning built from peacekeeping mission data</div>
+        <div class="qp-check">✅</div>
+      </div>
+      <div class="qp">
+        <div class="qp-dot" style="background:#D97706"></div>
+        <div class="qp-label">Foresight</div>
+        <div class="qp-desc">Predictive risk scoring, seasonality modelling, trend detection</div>
+        <div class="qp-check">✅</div>
+      </div>
+      <div class="qp">
+        <div class="qp-dot" style="background:#15803D"></div>
+        <div class="qp-label">Behavioural Science</div>
+        <div class="qp-desc">Human-in-the-loop design, co-created with officers, learning-oriented output</div>
+        <div class="qp-check">✅</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:10px;font-size:10px;color:var(--mut);font-style:italic">The Peacekeeping Intelligence App addresses all five pillars of the UN 2.0 Quintet of Change</div>
+  </div>
+</div>
+
+<!-- ── THE PROBLEM ─────────────────────────────────────────────────── -->
+<section id="problem" class="section dark">
+  <div class="inner">
+    <div class="sec-ey dark-ey">The challenge</div>
+    <h2 class="sec-h on-dark">UN peacekeeping missions are information-rich and analysis-poor</h2>
+    <p class="sec-lead on-dark">Every day, peacekeeping field offices generate dozens of situation reports, incident records, and threat assessments. <b>The bottleneck is never a shortage of information — it is the capacity to process, verify, and act on it at the speed protection demands.</b></p>
+
+    <div class="g3" style="margin-bottom:28px">
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:22px">
+        <div style="font-size:26px;margin-bottom:10px">⏱️</div>
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:7px">Manual reporting bottleneck</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.58);line-height:1.65">Field officers spend the majority of daily work time on formatting, reformatting, geocoding, and re-entering the same incident data across multiple systems — time that cannot be spent on analysis, follow-up, or protection action.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:22px">
+        <div style="font-size:26px;margin-bottom:10px">🗂️</div>
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:7px">Data fragmentation across components</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.58);line-height:1.65">Human Rights, Political Affairs, Child Protection, JMAC, and JOC each maintain separate records of overlapping incidents — with no systematic cross-referencing, no shared geocoding standard, and no integrated early warning feed across components.</div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:22px">
+        <div style="font-size:26px;margin-bottom:10px">⚠️</div>
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:7px">Historical data sits unused</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.58);line-height:1.65">Years of verified incident data — casualties, violations, conflict events — are stored in spreadsheets and databases but not systematically analysed for trend detection or early warning. The analytical infrastructure to use this data in real time does not exist.</div>
+      </div>
+    </div>
+
+    <div class="pull-quote on-dark">"Technology should reduce the time officers spend on formatting so they can spend more time on the work that only a human can do: verification, judgment, protection action, and follow-up."</div>
+
+    <div class="g2">
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:18px">
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">The cost of the status quo</div>
+        <div class="chklist">
+          <div class="chk-row"><div class="chk-i">❌</div><div class="chk-t" style="color:rgba(255,255,255,.7)">Incident records re-entered manually across HRD, JMAC, and JOC systems</div></div>
+          <div class="chk-row"><div class="chk-i">❌</div><div class="chk-t" style="color:rgba(255,255,255,.7)">Location names in field reports not geocoded — maps not produced consistently</div></div>
+          <div class="chk-row"><div class="chk-i">❌</div><div class="chk-t" style="color:rgba(255,255,255,.7)">No cross-component early warning feed — hotspots identified reactively</div></div>
+          <div class="chk-row"><div class="chk-i">❌</div><div class="chk-t" style="color:rgba(255,255,255,.7)">External conflict data (ACLED) not systematically compared against mission records</div></div>
+          <div class="chk-row"><div class="chk-i">❌</div><div class="chk-t" style="color:rgba(255,255,255,.7)">SitRep quality varies widely — no automated standard check before division sign-off</div></div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:18px">
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Scale of the problem across the UN system</div>
+        <div class="chklist">
+          <div class="chk-row"><div class="chk-i">🌍</div><div class="chk-t" style="color:rgba(255,255,255,.7)"><b style="color:rgba(255,255,255,.9)">13 active peacekeeping missions</b> face identical reporting and analysis bottlenecks</div></div>
+          <div class="chk-row"><div class="chk-i">🏛️</div><div class="chk-t" style="color:rgba(255,255,255,.7)"><b style="color:rgba(255,255,255,.9)">OHCHR field offices, UNDP country offices</b> and UN agencies manage the same structured field data with the same manual workflows</div></div>
+          <div class="chk-row"><div class="chk-i">🤝</div><div class="chk-t" style="color:rgba(255,255,255,.7)"><b style="color:rgba(255,255,255,.9)">Protection, child protection and food security clusters</b> coordinate early warning across dozens of civil society partners without a shared analytical platform</div></div>
+          <div class="chk-row"><div class="chk-i">📉</div><div class="chk-t" style="color:rgba(255,255,255,.7)">Field presence is <b style="color:rgba(255,255,255,.9)">reducing</b> across missions while mandates and information requirements are not — the gap between capacity and demand is widening</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE SOLUTION ────────────────────────────────────────────────── -->
+<section id="solution" class="section light">
+  <div class="inner">
+    <div class="sec-ey">The initiative</div>
+    <h2 class="sec-h">The Peacekeeping Intelligence App</h2>
+    <p class="sec-lead">A secure, local, AI-powered platform that processes raw field reports into structured intelligence — automating quality control, geocoding, incident analysis, mapping, and early warning — with every output subject to officer review before use. <b>Built in UNMISS for peacekeeping, open-source and replicable across the UN system.</b></p>
+
+    <div class="g2" style="margin-bottom:28px;align-items:start">
+      <div>
+        <div class="notice un" style="margin-bottom:14px">
+          <div class="n-icon">🔐</div>
+          <div>
+            <div class="n-title">Local-first, privacy-first by design</div>
+            <div class="n-body">All AI models run on mission servers. No sensitive field data is sent to external cloud services. The system operates fully on UNMISS infrastructure — data sovereignty is non-negotiable and structural, not a setting.</div>
+          </div>
+        </div>
+        <div class="notice grn" style="margin-bottom:14px">
+          <div class="n-icon">👤</div>
+          <div>
+            <div class="n-title">Human-in-the-loop at every stage</div>
+            <div class="n-body">Every AI output — extracted incident, revised report, geocoded location, risk score, or map — requires deliberate officer review and approval before it can be used or shared. The system cannot act autonomously.</div>
+          </div>
+        </div>
+        <div class="notice pur">
+          <div class="n-icon">🌐</div>
+          <div>
+            <div class="n-title">Open source · Zero marginal replication cost</div>
+            <div class="n-body">The full source code is publicly available on GitHub. Any peacekeeping mission, UN agency, or humanitarian cluster can deploy their own instance — adapting the geographic database and classification framework to their context — at no additional software cost.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--bg);border:1px solid var(--bdr);border-radius:10px;padding:22px">
+          <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:16px;letter-spacing:.01em">How information flows through the platform</div>
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border:1px solid var(--bdr);border-radius:7px 7px 0 0">
+              <span style="font-size:16px">📁</span><div><div style="font-size:11px;font-weight:700;color:var(--navy)">Field reports received</div><div style="font-size:10px;color:var(--mut)">Word, Excel, text — from field offices</div></div>
+            </div>
+            <div style="display:flex;justify-content:center;padding:3px 0;color:var(--un);font-weight:700">↓</div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--un-p);border:1px solid rgba(0,114,188,.2);border-radius:0">
+              <span style="font-size:16px">🤖</span><div><div style="font-size:11px;font-weight:700;color:var(--navy)">AI extraction &amp; quality control</div><div style="font-size:10px;color:var(--mut)">Rules → NLP → local LLM — three-layer processing</div></div>
+            </div>
+            <div style="display:flex;justify-content:center;padding:3px 0;color:var(--un);font-weight:700">↓</div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border:1px solid var(--bdr);border-radius:0">
+              <span style="font-size:16px">👤</span><div><div style="font-size:11px;font-weight:700;color:var(--navy)">Officer review &amp; approval</div><div style="font-size:10px;color:var(--mut)">Edit, correct, reject — full control at every step</div></div>
+            </div>
+            <div style="display:flex;justify-content:center;padding:3px 0;color:var(--grn);font-weight:700">↓</div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--grn-bg);border:1px solid var(--grn-b);border-radius:0">
+              <span style="font-size:16px">✅</span><div><div style="font-size:11px;font-weight:700;color:var(--navy)">Verified intelligence output</div><div style="font-size:10px;color:var(--mut)">SitRep, database record, map, risk score</div></div>
+            </div>
+            <div style="display:flex;justify-content:center;padding:3px 0;color:var(--amb);font-weight:700">↓</div>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--amb-bg);border:1px solid var(--amb-b);border-radius:0 0 7px 7px">
+              <span style="font-size:16px">📈</span><div><div style="font-size:11px;font-weight:700;color:var(--navy)">Early warning &amp; cross-component analysis</div><div style="font-size:10px;color:var(--mut)">Risk scores, hotspot maps, ACLED deconfliction</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g5">
+      <div style="background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:16px;text-align:center">
+        <div style="font-size:22px;margin-bottom:7px">📋</div>
+        <div style="font-size:10px;font-weight:700;color:var(--un-l);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Module 01</div>
+        <div style="font-size:12px;font-weight:700;color:var(--navy)">Reporting &amp; QC</div>
+        <div style="font-size:10px;color:var(--mut);margin-top:4px;line-height:1.4">AI-assisted SitRep quality control and field report merger</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:16px;text-align:center">
+        <div style="font-size:22px;margin-bottom:7px">📊</div>
+        <div style="font-size:10px;font-weight:700;color:var(--un-l);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Module 02</div>
+        <div style="font-size:12px;font-weight:700;color:var(--navy)">Incident Database</div>
+        <div style="font-size:10px;color:var(--mut);margin-top:4px;line-height:1.4">Structured incident tracker with AI extraction and analytics</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:16px;text-align:center">
+        <div style="font-size:22px;margin-bottom:7px">🗺️</div>
+        <div style="font-size:10px;font-weight:700;color:var(--un-l);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Module 03</div>
+        <div style="font-size:12px;font-weight:700;color:var(--navy)">AI Geocoder &amp; Maps</div>
+        <div style="font-size:10px;color:var(--mut);margin-top:4px;line-height:1.4">Automated location resolution and incident map generation</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:16px;text-align:center">
+        <div style="font-size:22px;margin-bottom:7px">⚠️</div>
+        <div style="font-size:10px;font-weight:700;color:var(--un-l);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Module 04</div>
+        <div style="font-size:12px;font-weight:700;color:var(--navy)">Early Warning</div>
+        <div style="font-size:10px;color:var(--mut);margin-top:4px;line-height:1.4">ML-based county risk scoring with seasonality and trend analysis</div>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:16px;text-align:center">
+        <div style="font-size:22px;margin-bottom:7px">🔍</div>
+        <div style="font-size:10px;font-weight:700;color:var(--un-l);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Module 05</div>
+        <div style="font-size:12px;font-weight:700;color:var(--navy)">OSINT Deconfliction</div>
+        <div style="font-size:10px;color:var(--mut);margin-top:4px;line-height:1.4">ACLED cross-referencing and open-source intelligence integration</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHO IT SERVES ───────────────────────────────────────────────── -->
+<section id="components" class="section tint">
+  <div class="inner">
+    <div class="sec-ey">Breadth of application</div>
+    <h2 class="sec-h">Designed for the whole mission — not just one component</h2>
+    <p class="sec-lead">The Peacekeeping Intelligence App was built by Human Rights but architected for the full peacekeeping mission. Every module is adaptable to the specific incident taxonomy, reporting standards, and geographic scope of each component. <b>This is not a siloed HRD tool — it is a cross-cutting intelligence infrastructure.</b></p>
+
+    <div class="comp-grid">
+      <div class="comp" style="border-top:3px solid #B91C1C">
+        <div class="comp-icon">⚖️</div>
+        <div class="comp-name">Primary users — piloted</div>
+        <div class="comp-title">Human Rights Division</div>
+        <div class="comp-desc">SitRep QC, civilian casualty tracking, violation mapping, and early warning for human rights mandate. The origin component where the tool was co-designed and piloted with officers.</div>
+        <div class="comp-tags"><span class="comp-tag">All 5 modules</span><span class="comp-tag">Operational</span></div>
+      </div>
+      <div class="comp" style="border-top:3px solid #0072BC">
+        <div class="comp-icon">🏛️</div>
+        <div class="comp-name">Political component</div>
+        <div class="comp-title">Political Affairs Division</div>
+        <div class="comp-desc">Conflict event tracking, political violence trend analysis, actor mapping, and early warning for escalation risk. The same geocoder and risk scoring model applies directly to political incident data.</div>
+        <div class="comp-tags"><span class="comp-tag">Incident DB</span><span class="comp-tag">Early Warning</span><span class="comp-tag">Maps</span></div>
+      </div>
+      <div class="comp" style="border-top:3px solid #7C3AED">
+        <div class="comp-icon">🧒</div>
+        <div class="comp-name">Child protection</div>
+        <div class="comp-title">Child Protection Section</div>
+        <div class="comp-desc">Grave violations monitoring (killing and maiming, recruitment, sexual violence, abduction, attacks on schools/hospitals, denial of humanitarian access) — structured, geocoded, and cross-referenced with ACLED.</div>
+        <div class="comp-tags"><span class="comp-tag">Grave violations</span><span class="comp-tag">Incident DB</span><span class="comp-tag">Deconfliction</span></div>
+      </div>
+      <div class="comp" style="border-top:3px solid #D97706">
+        <div class="comp-icon">🔭</div>
+        <div class="comp-name">Mission analysis</div>
+        <div class="comp-title">JMAC — Joint Mission Analysis Centre</div>
+        <div class="comp-desc">Multi-source threat assessment using combined HRD, political, and ACLED data. The deconfliction and early warning modules give JMAC a systematic feed of cross-component risk intelligence — previously assembled manually.</div>
+        <div class="comp-tags"><span class="comp-tag">Early Warning</span><span class="comp-tag">ACLED</span><span class="comp-tag">Multi-source</span></div>
+      </div>
+      <div class="comp" style="border-top:3px solid #15803D">
+        <div class="comp-icon">📡</div>
+        <div class="comp-name">Operations</div>
+        <div class="comp-title">JOC — Joint Operations Centre</div>
+        <div class="comp-desc">Real-time situation awareness through automated incident maps, hotspot identification, and county-level risk scores — enabling faster operational decisions on patrol routing, resource positioning, and force protection.</div>
+        <div class="comp-tags"><span class="comp-tag">Maps</span><span class="comp-tag">Hotspot</span><span class="comp-tag">Risk scores</span></div>
+      </div>
+      <div class="comp" style="border-top:3px solid #64748B">
+        <div class="comp-icon">🪖</div>
+        <div class="comp-name">Military component</div>
+        <div class="comp-title">Military Staff &amp; Force HQ</div>
+        <div class="comp-desc">Incident density maps, perpetrator pattern analysis, and seasonal risk modelling inform patrol planning and threat assessment — all generated automatically from verified incident records rather than manual map production.</div>
+        <div class="comp-tags"><span class="comp-tag">Maps</span><span class="comp-tag">Seasonality</span><span class="comp-tag">Patterns</span></div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin:28px 0"></div>
+    <div class="sec-ey" style="margin-bottom:10px">Beyond the mission — replication targets</div>
+    <div class="g3" style="gap:10px">
+      <div class="card tinted" style="padding:16px">
+        <div class="ct">🌐 UN Protection Cluster</div>
+        <div class="cb">Cross-agency early warning and incident tracking for civil society and humanitarian actors working on civilian protection — using the same platform as the peacekeeping mission.</div>
+      </div>
+      <div class="card tinted" style="padding:16px">
+        <div class="ct">🏛️ OHCHR Field Offices</div>
+        <div class="cb">Human rights monitoring offices that produce structured field reports but lack the analytical infrastructure to systematically geocode, trend-analyse, and map their data at scale.</div>
+      </div>
+      <div class="card tinted" style="padding:16px">
+        <div class="ct">📊 UNDP Country Offices</div>
+        <div class="cb">Development programming increasingly requires conflict-sensitive analysis. The early warning and mapping modules provide the conflict intelligence layer that UNDP needs to inform crisis-context programming.</div>
+      </div>
+      <div class="card tinted" style="padding:16px">
+        <div class="ct">🧒 UNICEF Field Operations</div>
+        <div class="cb">Child protection monitoring and grave violations tracking across countries in crisis — the same incident classification framework adapted to the six grave violations reporting standard.</div>
+      </div>
+      <div class="card tinted" style="padding:16px">
+        <div class="ct">🌍 Other UN Missions</div>
+        <div class="cb">MONUSCO (DRC), UNMISS, MINUSMA (Mali), MINUSCA (CAR), UNOCI — every active mission with field reporting and human rights or political monitoring components faces the identical bottleneck this platform solves.</div>
+      </div>
+      <div class="card tinted" style="padding:16px">
+        <div class="ct">🤝 Humanitarian Clusters</div>
+        <div class="cb">Food security, health, and displacement clusters increasingly need conflict-informed early warning to plan responses. The platform's open-source architecture allows cluster coordinators to access the same intelligence layer.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CAPABILITIES ────────────────────────────────────────────────── -->
+<section id="capabilities" class="section light">
+  <div class="inner">
+    <div class="sec-ey">Five integrated capabilities</div>
+    <h2 class="sec-h">What the platform does — module by module</h2>
+    <p class="sec-lead">Each module addresses a specific, officer-identified bottleneck. Together they form a continuous intelligence pipeline — from raw field report to verified database record to predictive risk score.</p>
+
+    <div style="padding:4px 0">
+
+      <div class="mod-row">
+        <div class="mod-left">
+          <div class="mod-icon-wrap">📋</div>
+          <div class="mod-num">Module 01</div>
+          <div class="mod-title">Reporting &amp; Quality Control</div>
+          <div class="mod-lead">AI-assisted quality control of daily situation reports — automatically checking every incident for the 5Ws, verification language, analytical comment quality, and source protection risk. Produces annotated revision drafts that help officers learn the standard, not just fix a single report.</div>
+          <div class="mod-chips">
+            <span class="chip chip-un">5Ws completeness</span>
+            <span class="chip chip-un">Verification language</span>
+            <span class="chip chip-grn">Learning-oriented</span>
+            <span class="chip chip-amb">Multi-field office merger</span>
+          </div>
+        </div>
+        <div class="mod-right">
+          <div class="mod-card"><b>What it does for officers</b>Paste any field SitRep and receive a structured quality-control report with flags and a revised draft — annotated with placeholders where verified information is missing. Officers see exactly what is wrong and what the standard requires.</div>
+          <div class="mod-card"><b>Multi-field office processor</b>Upload SitReps from all field offices simultaneously. The tool extracts, merges, and formats a combined draft — ready for division sign-off. Reduces a 2-hour editing task to a 20-minute review.</div>
+          <div class="mod-card"><b>QC support chat</b>Officers can ask questions of any uploaded report in plain English — "Which incidents lack a source?" or "Summarise all protection incidents from Upper Nile" — using a local language model with zero data leaving the mission.</div>
+        </div>
+      </div>
+
+      <div class="mod-row">
+        <div class="mod-left">
+          <div class="mod-icon-wrap">📊</div>
+          <div class="mod-num">Module 02</div>
+          <div class="mod-title">Incident Database &amp; Analytics</div>
+          <div class="mod-lead">A structured, searchable local database of verified incidents — with AI-assisted extraction from weekly matrices, a manual entry form with controlled vocabulary, and a full analytics suite for trend analysis, filter-driven charts, and plain-English data queries.</div>
+          <div class="mod-chips">
+            <span class="chip chip-un">AI bulk extraction</span>
+            <span class="chip chip-un">Controlled vocabulary</span>
+            <span class="chip chip-grn">Audit trail</span>
+            <span class="chip chip-pur">Natural-language queries</span>
+          </div>
+        </div>
+        <div class="mod-right">
+          <div class="mod-card"><b>Bulk ingestion from weekly matrices</b>Upload the weekly casualty or incident matrix. AI extracts every incident row — date, location, violation type, perpetrator, casualties — and presents them in an editable table for officer approval before saving. 20–40 records in minutes.</div>
+          <div class="mod-card"><b>CivCas Explorer — multi-dimensional filtering</b>Filter the full incident database by any combination: state, county, violation type, perpetrator group, victim gender, date range, casualty threshold. Charts update instantly. Results export to CSV for reports and briefings.</div>
+          <div class="mod-card"><b>Visual Builder — ask in plain English</b>Officers type analytical questions directly. AI interprets, queries the database, and generates the appropriate chart or table — no SQL, no Excel formulas, no technical knowledge required from field officers.</div>
+        </div>
+      </div>
+
+      <div class="mod-row">
+        <div class="mod-left">
+          <div class="mod-icon-wrap">🗺️</div>
+          <div class="mod-num">Module 03</div>
+          <div class="mod-title">AI Geocoder &amp; Automated Maps</div>
+          <div class="mod-lead">A five-step location resolution engine built specifically for South Sudan's administrative geography — handling variant spellings, Juba Arabic and Dinka place names, and relative geographic descriptions. Generates publication-quality maps in seconds.</div>
+          <div class="mod-chips">
+            <span class="chip chip-un">Fuzzy matching</span>
+            <span class="chip chip-un">Confidence scoring</span>
+            <span class="chip chip-amb">Batch processing</span>
+            <span class="chip chip-grn">PDF/PNG export</span>
+          </div>
+        </div>
+        <div class="mod-right">
+          <div class="mod-card"><b>Five-layer resolution</b>Text normalisation → exact admin match → fuzzy string matching → AI contextual inference → confidence score. Every result includes state, county, payam, coordinates, and a confidence percentage — officers know exactly when to verify manually.</div>
+          <div class="mod-card"><b>Three standard map types — seconds, not hours</b>Hotspot density maps, perpetrator group bubble maps, and violation type maps — generated from the incident database with a single click. South Sudan administrative boundaries pre-loaded. Export as PDF or PNG for reports.</div>
+          <div class="mod-card"><b>AI chat for custom map requests</b>Officers describe what they need in plain English — "Show SGBV incidents in Upper Nile for Q1 2024, colour by county." The AI generates the map automatically, no GIS software or cartographic expertise required.</div>
+        </div>
+      </div>
+
+      <div class="mod-row">
+        <div class="mod-left">
+          <div class="mod-icon-wrap">⚠️</div>
+          <div class="mod-num">Module 04</div>
+          <div class="mod-title">Machine-Learning Early Warning</div>
+          <div class="mod-lead">A composite risk scoring model combining UNMISS incident records with ACLED conflict data to generate county-level risk scores — incorporating frequency, recency, severity, trend direction, and South Sudan's distinctive seasonal conflict patterns.</div>
+          <div class="mod-chips">
+            <span class="chip chip-pur">ML risk scoring</span>
+            <span class="chip chip-pur">Seasonality modelling</span>
+            <span class="chip chip-un">ACLED integration</span>
+            <span class="chip chip-grn">County dossiers</span>
+          </div>
+        </div>
+        <div class="mod-right">
+          <div class="mod-card"><b>Five-dimension composite score</b>Each county scored on: incident frequency (vs. baseline), recency (last 30/60/90 days), severity (fatalities and persons affected), trend direction (escalating or declining), and seasonal adjustment (dry season cattle raiding, rainy season data gaps).</div>
+          <div class="mod-card"><b>County dossier — one click to a full briefing</b>Clicking any high-risk county opens its full intelligence dossier: incident timeline, main risk drivers with explanations, recent HRD and ACLED events, data coverage notes, and recommended follow-up actions for field officers.</div>
+          <div class="mod-card"><b>Cross-validated with external data</b>The model combines mission's own verified records with ACLED's independent dataset — giving a cross-validated risk picture that neither source could produce alone. Coverage gaps are flagged explicitly so officers do not over-interpret low scores.</div>
+        </div>
+      </div>
+
+      <div class="mod-row" style="border-bottom:none">
+        <div class="mod-left">
+          <div class="mod-icon-wrap">🔍</div>
+          <div class="mod-num">Module 05</div>
+          <div class="mod-title">OSINT &amp; ACLED Deconfliction</div>
+          <div class="mod-lead">Systematic cross-referencing of ACLED open-source conflict events against mission incident records — identifying coverage gaps on both sides, corroborating field reports with external data, and strengthening the evidentiary base for human rights and political analysis.</div>
+          <div class="mod-chips">
+            <span class="chip chip-un">RegEx matching</span>
+            <span class="chip chip-un">AI-assisted review</span>
+            <span class="chip chip-grn">Coverage gap analysis</span>
+            <span class="chip chip-amb">Local data, no external sharing</span>
+          </div>
+        </div>
+        <div class="mod-right">
+          <div class="mod-card"><b>Transparent rule-based matching</b>Every matching decision uses visible RegEx rules — date proximity, county-level location match, event type similarity. Officers can see exactly why a match was accepted or rejected and override any automated decision.</div>
+          <div class="mod-card"><b>AI-assisted review for ambiguous cases</b>For uncertain matches, the AI reads both event descriptions and gives a match recommendation with reasoning. Officers accept or override. The gap report shows events in ACLED not in mission records — actionable leads for field follow-up.</div>
+          <div class="mod-card"><b>ACLED explorer — local, offline</b>ACLED South Sudan data is stored locally — officers filter, chart, and analyse it without internet access. AI chat generates visualisations and written summaries from plain-English questions. HRD records never shared with ACLED or any external system.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── IMPACT ──────────────────────────────────────────────────────── -->
+<section id="impact" class="section tint">
+  <div class="inner">
+    <div class="sec-ey">Demonstrated impact</div>
+    <h2 class="sec-h">Evidence from the operational pilot — UNMISS, South Sudan</h2>
+    <p class="sec-lead">The platform has completed its initial piloting cycle within UNMISS HRD. The following impact indicators are drawn from operational use — not a controlled experiment, but real officer workflows.</p>
+
+    <div class="impact-grid">
+      <div class="ig c-un">
+        <div class="ig-n">~80%</div>
+        <div class="ig-u">time reduction</div>
+        <div class="ig-l">Daily SitRep QC — from hours to 20-minute officer review</div>
+      </div>
+      <div class="ig c-grn">
+        <div class="ig-n">20–40</div>
+        <div class="ig-u">records in minutes</div>
+        <div class="ig-l">Incident records extracted from weekly matrix — vs. manual hours-long entry</div>
+      </div>
+      <div class="ig c-amb">
+        <div class="ig-n">78+</div>
+        <div class="ig-u">counties scored</div>
+        <div class="ig-l">First systematic early warning coverage across all South Sudan counties</div>
+      </div>
+      <div class="ig c-pur">
+        <div class="ig-n">25</div>
+        <div class="ig-u">gaps identified</div>
+        <div class="ig-l">ACLED events not in HRD records — surfaced for field office follow-up in one deconfliction run</div>
+      </div>
+    </div>
+
+    <div class="g2" style="margin-top:4px">
+      <div>
+        <div class="card accent-l" style="margin-bottom:14px;padding:18px">
+          <div class="ct">Decision-making improvement</div>
+          <div class="cb">Officers who previously spent the majority of morning hours on SitRep formatting now receive a structured quality-control output with a revised draft. The shift from formatting time to analytical judgment time is the core operational gain — and the one that directly improves protection outcomes.</div>
+        </div>
+        <div class="card accent-l" style="margin-bottom:14px;padding:18px">
+          <div class="ct">Efficiency gains — processes simplified</div>
+          <div class="cb">Three separate data entry tasks (SitRep QC, CivCas database entry, weekly matrix processing) that previously ran as independent workflows are now integrated — an incident verified in the QC module automatically populates the database and feeds the early warning model. No re-entry.</div>
+        </div>
+        <div class="card accent-l" style="padding:18px">
+          <div class="ct">Resources mobilised — zero additional cost</div>
+          <div class="cb">The entire platform was designed, built, and piloted using existing UNMISS HRD staff time and open-source tools. No external vendor, no proprietary software license, no additional hardware procurement. The full source code is publicly available — other missions replicate at near-zero marginal cost.</div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--navy);border-radius:10px;padding:22px;height:100%">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,158,219,.8);margin-bottom:14px">What this means for the people the mission serves</div>
+          <div class="chklist">
+            <div class="chk-row"><div class="chk-i">🔵</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">Faster protection action</b> — officers who spend less time reformatting spend more time on follow-up, verification, and engagement with communities at risk</div></div>
+            <div class="chk-row"><div class="chk-i">🔵</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">Earlier warning</b> — county risk scores updated from each new verified incident give management a systematic picture of where the next escalation may occur — before it becomes a crisis</div></div>
+            <div class="chk-row"><div class="chk-i">🔵</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">Better quality records</b> — the QC module's learning-oriented output improves the standard of field reporting over time — building institutional capacity, not just fixing individual documents</div></div>
+            <div class="chk-row"><div class="chk-i">🔵</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">Coverage gap closure</b> — incidents that appear in ACLED but not in HRD records are now systematically surfaced — ensuring the mission's evidentiary base is as complete as possible</div></div>
+            <div class="chk-row"><div class="chk-i">🔵</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">Mandate delivery at reduced field presence</b> — as mission footprint reduces, analytical tools that multiply officer capacity become operationally critical to maintaining mandate delivery standards</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NOVELTY ─────────────────────────────────────────────────────── -->
+<section id="novelty" class="section light">
+  <div class="inner">
+    <div class="sec-ey">Novelty of approach</div>
+    <h2 class="sec-h">What makes this genuinely different</h2>
+    <p class="sec-lead">AI tools are proliferating across the UN system. What distinguishes the Peacekeeping Intelligence App is not the use of AI — it is <b>how AI is deployed, by whom, and with what constraints.</b></p>
+
+    <div class="g2" style="gap:14px;margin-bottom:24px">
+      <div class="card" style="padding:20px">
+        <div style="font-size:22px;margin-bottom:10px">🏗️</div>
+        <div class="ct">Local-first AI — a structural commitment, not a setting</div>
+        <div class="cb">Most AI tools for the UN system rely on external cloud APIs — which create data sovereignty problems for confidential field reporting. This platform runs language models, NLP processing, and the full database entirely on UNMISS infrastructure. There is no cloud component for sensitive data. This is an architectural decision that cannot be accidentally reversed by a configuration change.</div>
+      </div>
+      <div class="card" style="padding:20px">
+        <div style="font-size:22px;margin-bottom:10px">👤</div>
+        <div class="ct">Human-in-the-loop as structural design — not a caveat</div>
+        <div class="cb">Many AI tools add a human review step as a disclaimer. In this platform, the review gate is structural — the system literally cannot advance an output to the next stage without officer action. There is no bypass, no auto-approve, no scheduled automation. The officer's deliberate approval is a hard system requirement at every stage of every workflow.</div>
+      </div>
+      <div class="card" style="padding:20px">
+        <div style="font-size:22px;margin-bottom:10px">🔭</div>
+        <div class="ct">First mission-built early warning from peacekeeping's own data</div>
+        <div class="cb">Existing early warning systems for South Sudan draw on external datasets (ACLED, FEWS NET, UNOCHA). This is the first system that builds a machine-learning risk model from the peacekeeping mission's own verified incident records — cross-validated with external data. The mission's own field knowledge, accumulated over years, is now a quantitative early warning asset.</div>
+      </div>
+      <div class="card" style="padding:20px">
+        <div style="font-size:22px;margin-bottom:10px">🌐</div>
+        <div class="ct">Co-designed with officers, not handed to them</div>
+        <div class="cb">Every module was designed in response to specific officer feedback about real workflow bottlenecks. The QC module's learning-oriented output (strikethrough annotations and structured placeholders) was requested by officers who wanted to understand why a change was needed, not just see a corrected document. Behavioural change — not just tool adoption — was a design goal from the beginning.</div>
+      </div>
+      <div class="card" style="padding:20px">
+        <div style="font-size:22px;margin-bottom:10px">♻️</div>
+        <div class="ct">Open-source replication model — zero vendor dependency</div>
+        <div class="cb">The entire platform is open-source, documented, and deployable by any UN entity without licensing costs or vendor lock-in. Adapting it to a different mission context requires only: replacing the administrative geodatabase, updating the incident classification framework, and configuring the local language model — all of which are documented in the DeepWiki technical documentation.</div>
+      </div>
+      <div class="card" style="padding:20px">
+        <div style="font-size:22px;margin-bottom:10px">📐</div>
+        <div class="ct">Three-layer processing — transparent and auditable</div>
+        <div class="cb">Rules → NLP → LLM. The system catches mechanical issues with deterministic pattern rules (fast, auditable), uses NLP for language structure analysis (no AI opacity), and only invokes language model reasoning for tasks that require it. Every processing decision is visible and explainable — officers can always see what rule was triggered and why.</div>
+      </div>
+    </div>
+
+    <div class="notice pur">
+      <div class="n-icon">🏆</div>
+      <div>
+        <div class="n-title">UN 2.0 Quintet — this initiative addresses all five pillars simultaneously</div>
+        <div class="n-body"><b>Data:</b> structured incident database, county risk scoring, ACLED integration · <b>Digital:</b> AI-powered platform with local model deployment · <b>Innovation:</b> first ML early warning system built from peacekeeping mission data · <b>Foresight:</b> predictive county risk scoring with seasonality modelling and trend detection · <b>Behavioural Science:</b> co-designed with officers, learning-oriented QC output, human-in-the-loop as a structural design principle.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SCALE & REPLICATION ─────────────────────────────────────────── -->
+<section id="scale" class="section dark">
+  <div class="inner">
+    <div class="sec-ey dark-ey">Scalability &amp; replication</div>
+    <h2 class="sec-h on-dark">From one mission to the UN system</h2>
+    <p class="sec-lead on-dark">The Peacekeeping Intelligence App is not a bespoke solution for one mission. It is a <b>replicable infrastructure</b> — the architecture, code, and documentation are designed for deployment in any context where structured field reporting meets analytical bottlenecks.</p>
+
+    <div style="margin-bottom:28px">
+      <div class="rep-tier">
+        <div class="rep-head" style="background:#FEF2F2">
+          <span class="rep-phase" style="background:#B91C1C;color:#fff">Phase 1 — Now</span>
+          <div style="font-size:12px;font-weight:700;color:var(--navy)">UNMISS — Full mission rollout across all components</div>
+        </div>
+        <div class="rep-body">
+          <span class="rep-tag">✅ Human Rights Division — operational</span>
+          <span class="rep-tag">→ Political Affairs Division</span>
+          <span class="rep-tag">→ Child Protection Section</span>
+          <span class="rep-tag">→ JMAC</span>
+          <span class="rep-tag">→ JOC</span>
+          <span class="rep-tag">→ Military Component</span>
+          <span class="rep-tag">→ Civil Affairs</span>
+        </div>
+      </div>
+      <div class="rep-tier">
+        <div class="rep-head" style="background:#FFFBEB">
+          <span class="rep-phase" style="background:#D97706;color:#fff">Phase 2 — 6–12 months</span>
+          <div style="font-size:12px;font-weight:700;color:var(--navy)">Other active peacekeeping missions — DPO-facilitated replication</div>
+        </div>
+        <div class="rep-body">
+          <span class="rep-tag">MONUSCO — DR Congo</span>
+          <span class="rep-tag">MINUSMA — Mali</span>
+          <span class="rep-tag">MINUSCA — Central African Republic</span>
+          <span class="rep-tag">UNOCI — Côte d'Ivoire</span>
+          <span class="rep-tag">UNAMID — Sudan</span>
+          <span class="rep-tag">UNMIL — Liberia</span>
+          <span class="rep-tag">+ 7 other active missions</span>
+        </div>
+      </div>
+      <div class="rep-tier">
+        <div class="rep-head" style="background:#F0FDF4">
+          <span class="rep-phase" style="background:#15803D;color:#fff">Phase 3 — 12–24 months</span>
+          <div style="font-size:12px;font-weight:700;color:var(--navy)">UN agencies, OHCHR field offices, and humanitarian clusters</div>
+        </div>
+        <div class="rep-body">
+          <span class="rep-tag">OHCHR country offices</span>
+          <span class="rep-tag">UNDP crisis country offices</span>
+          <span class="rep-tag">UNICEF — child protection monitoring</span>
+          <span class="rep-tag">WFP — food security early warning</span>
+          <span class="rep-tag">UN Protection Cluster</span>
+          <span class="rep-tag">Child Protection Sub-cluster</span>
+          <span class="rep-tag">OCHA field coordination</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px">What it takes to scale to a new mission</div>
+        <div class="chklist">
+          <div class="chk-row"><div class="chk-i">1️⃣</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">Replace the geodatabase</b> — swap the South Sudan administrative boundaries and place-name database for the target country. UNMISS geo team can support initial builds for other missions.</div></div>
+          <div class="chk-row"><div class="chk-i">2️⃣</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">Update the incident classification</b> — each mission uses a slightly different violation taxonomy. The classification framework is a configuration file, not hard-coded logic.</div></div>
+          <div class="chk-row"><div class="chk-i">3️⃣</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">Configure the local language model</b> — the LLM layer is model-agnostic. Any locally deployable model (Mistral, LLaMA, etc.) can be substituted based on mission IT infrastructure.</div></div>
+          <div class="chk-row"><div class="chk-i">4️⃣</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">Officer onboarding</b> — the platform was designed to be usable without technical training. A short onboarding session for field officers is the only prerequisite for operational use.</div></div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:12px">Barriers to scale — and how we address them</div>
+        <div class="chklist">
+          <div class="chk-row"><div class="chk-i">🔧</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">IT infrastructure variance</b> — the platform runs on standard Python web frameworks and requires no specialist hardware. It has been tested on low-resource servers. The DeepWiki documents minimum specifications for deployment.</div></div>
+          <div class="chk-row"><div class="chk-i">🔧</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">Organisational barriers</b> — AI tool adoption requires management support and officer buy-in. The human-in-the-loop design directly addresses this: officers are in control at every step, which builds trust in the output.</div></div>
+          <div class="chk-row"><div class="chk-i">🔧</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">Managerial support</b> — a DPO-level endorsement through the UN 2.0 Awards process would provide the institutional legitimacy needed to accelerate mission-by-mission adoption and resource allocation for deployment.</div></div>
+          <div class="chk-row"><div class="chk-i">🔧</div><div class="chk-t" style="color:rgba(255,255,255,.75)"><b style="color:#fff">Specialised skills</b> — the platform is maintained by a two-person IM team within UNMISS HRD. A DPO innovation partnership or OICT support agreement would enable a shared maintenance model across missions.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SUSTAINABILITY ──────────────────────────────────────────────── -->
+<section id="sustainability" class="section tint">
+  <div class="inner">
+    <div class="sec-ey">Sustainability &amp; continuity</div>
+    <h2 class="sec-h">Built to last — by the mission, for the mission</h2>
+
+    <div class="g3" style="margin-bottom:24px">
+      <div class="card accent-grn" style="padding:20px">
+        <div style="font-size:20px;margin-bottom:8px">💰</div>
+        <div class="ct">Funding model</div>
+        <div class="cb">The platform was designed and built entirely within existing UNMISS HRD staff capacity and open-source tools — no external vendor, no software license fees. Ongoing operational costs are staff time within the Information Management Cell. Infrastructure uses existing UNMISS servers.</div>
+      </div>
+      <div class="card accent-grn" style="padding:20px">
+        <div style="font-size:20px;margin-bottom:8px">🏠</div>
+        <div class="ct">Ownership</div>
+        <div class="cb">UNMISS Human Rights Division owns the platform and all data. The IM Cell leads development and maintenance. Officer feedback directly shapes feature priorities. There is no external dependency for continued operation — the mission is not reliant on a vendor relationship that could end.</div>
+      </div>
+      <div class="card accent-grn" style="padding:20px">
+        <div style="font-size:20px;margin-bottom:8px">📖</div>
+        <div class="ct">Documentation &amp; knowledge transfer</div>
+        <div class="cb">Full technical documentation is publicly available on DeepWiki — auto-generated from the codebase and updated with every code change. Any new IM officer can onboard from the documentation. Knowledge is not held by a single person or vendor.</div>
+      </div>
+    </div>
+
+    <div class="notice grn">
+      <div class="n-icon">♻️</div>
+      <div>
+        <div class="n-title">Open-source model eliminates single points of failure</div>
+        <div class="n-body">Because the code is publicly available and fully documented, UNMISS staff turnover does not create a sustainability risk. Any IM officer with basic Python knowledge can maintain and extend the platform. The open-source model also means the wider UN community contributes to improvements — not just UNMISS.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MILESTONES ──────────────────────────────────────────────────── -->
+<section id="milestones" class="section light">
+  <div class="inner">
+    <div class="sec-ey">Next milestones — 6–10 months</div>
+    <h2 class="sec-h">The roadmap from here</h2>
+
+    <div class="g2">
+      <div>
+        <div class="milestone-row">
+          <div class="ms-dot" style="background:var(--un)">1</div>
+          <div class="ms-body">
+            <div class="ms-period">Months 1–2 · May–June 2026</div>
+            <div class="ms-title">Full UNMISS HRD rollout — all officers</div>
+            <div class="ms-desc">Extend access from the IM Cell to all HRD officers with role-based permissions. Run structured onboarding sessions across field offices. Collect feedback systematically to prioritise next features.</div>
+          </div>
+        </div>
+        <div class="milestone-row">
+          <div class="ms-dot" style="background:var(--un)">2</div>
+          <div class="ms-body">
+            <div class="ms-period">Months 2–4 · June–August 2026</div>
+            <div class="ms-title">JMAC and Political Affairs integration</div>
+            <div class="ms-desc">Adapt the incident classification framework and early warning module for JMAC's threat assessment workflow and Political Affairs' conflict event taxonomy. First cross-component intelligence feed.</div>
+          </div>
+        </div>
+        <div class="milestone-row">
+          <div class="ms-dot" style="background:var(--grn)">3</div>
+          <div class="ms-body">
+            <div class="ms-period">Months 3–5 · July–September 2026</div>
+            <div class="ms-title">Child Protection grave violations module</div>
+            <div class="ms-desc">Dedicated module for Child Protection Section — adapting the incident database and QC tool to the six grave violations reporting framework. Direct export into MRM (Monitoring and Reporting Mechanism) format.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="milestone-row">
+          <div class="ms-dot" style="background:var(--grn)">4</div>
+          <div class="ms-body">
+            <div class="ms-period">Months 4–6 · August–October 2026</div>
+            <div class="ms-title">Automated weekly intelligence digest</div>
+            <div class="ms-desc">Scheduled weekly summary for HRD and JMAC management: top hotspots, major movements in risk scores, ACLED deconfliction gaps, and trend shifts — delivered automatically to relevant officers each Monday.</div>
+          </div>
+        </div>
+        <div class="milestone-row">
+          <div class="ms-dot" style="background:var(--amb)">5</div>
+          <div class="ms-body">
+            <div class="ms-period">Months 6–9 · October 2026–January 2027</div>
+            <div class="ms-title">First mission-to-mission replication</div>
+            <div class="ms-desc">Partner with one other UN peacekeeping mission (DPO-facilitated) to deploy the platform — replacing the geodatabase, updating classification framework, and onboarding local IM staff. Produces a replication playbook for subsequent missions.</div>
+          </div>
+        </div>
+        <div class="milestone-row" style="border-bottom:none">
+          <div class="ms-dot" style="background:var(--pur)">6</div>
+          <div class="ms-body">
+            <div class="ms-period">Months 9–10 · January–February 2027</div>
+            <div class="ms-title">UN agency adaptation — OHCHR pilot</div>
+            <div class="ms-desc">Adapt the platform for an OHCHR field office context — focusing on the SitRep QC, geocoder, and early warning modules as the highest-impact capabilities for non-peacekeeping human rights monitoring offices.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARTNERSHIP ─────────────────────────────────────────────────── -->
+<section id="partnership" class="section tint">
+  <div class="inner">
+    <div class="sec-ey">Partnership &amp; ecosystem</div>
+    <h2 class="sec-h">Built on open data and open collaboration</h2>
+    <div class="g3">
+      <div class="card" style="padding:18px">
+        <div style="font-size:20px;margin-bottom:8px">📡</div>
+        <div class="ct">ACLED — Armed Conflict Location &amp; Event Data</div>
+        <div class="cb">ACLED provides open, publicly accessible conflict event data for South Sudan. The deconfliction and early warning modules integrate ACLED data locally — ACLED's independent sourcing cross-validates and strengthens mission analysis without any data sharing in the other direction.</div>
+      </div>
+      <div class="card" style="padding:18px">
+        <div style="font-size:20px;margin-bottom:8px">🏛️</div>
+        <div class="ct">UN DPO — Department of Peace Operations</div>
+        <div class="cb">The platform was built under the mandate of UNMISS HRD and aligned with DPO's digital transformation strategy for peacekeeping. DPO's facilitation role in mission-to-mission replication is the critical partnership for scaling impact across all 13 active missions.</div>
+      </div>
+      <div class="card" style="padding:18px">
+        <div style="font-size:20px;margin-bottom:8px">🧑‍💻</div>
+        <div class="ct">Open-source community</div>
+        <div class="cb">The platform uses freely available, open-source AI frameworks (Ollama, LangChain, Streamlit, DuckDB, GeoPandas). The project contributes back to the ecosystem by publishing a fully documented, UN-context adaptation of these tools for peacekeeping intelligence use.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEAM ────────────────────────────────────────────────────────── -->
+<section id="team" class="section light">
+  <div class="inner">
+    <div class="sec-ey">The project team</div>
+    <h2 class="sec-h">Built by UNMISS HRD — submitted by the Information Management Cell</h2>
+    <p class="sec-lead">This initiative was conceived, designed, built, and piloted by the UNMISS Human Rights Division — with direct officer co-design at every stage.</p>
+
+    <div class="g2" style="gap:16px">
+      <div class="team-card">
+        <img src="images/musa.PNG" class="team-photo" alt="Musa Gassama" onerror="this.outerHTML='<div class=&quot;team-initials&quot;>MG</div>'">
+        <div>
+          <div class="team-name">Musa Gassama</div>
+          <div class="team-role">Representative of the High Commissioner for Human Rights &amp; Director (D2) — UNMISS HRD</div>
+          <div class="team-bio">Dr. Musa Gassama leads the Human Rights Division of UNMISS as Representative of the High Commissioner for Human Rights. Under his leadership, the Division has prioritised the integration of technology and data analysis into peacekeeping human rights work — championing this initiative as a model for mission-wide and system-wide adoption. He brings both the strategic vision and the institutional authority needed to drive replication across UNMISS components and beyond.</div>
+          <a href="https://www.linkedin.com/in/dr-musa-yerro-gassama-072524254/" target="_blank" rel="noopener" class="team-li">in Connect on LinkedIn</a>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="images/mafizul.jpeg" class="team-photo" alt="Mafizul Islam" onerror="this.outerHTML='<div class=&quot;team-initials&quot;>MI</div>'">
+        <div>
+          <div class="team-name">Mafizul Islam</div>
+          <div class="team-role">Lead, Information Management Cell — UNMISS HRD</div>
+          <div class="team-bio">Mafizul Islam is the Lead of the Information Management Cell within UNMISS HRD and the primary architect and developer of the Peacekeeping Intelligence App. He designed the platform's architecture, built all five modules, and piloted them in direct collaboration with HRD officers. His approach — building tools that officers actually want to use, that work without internet, and that treat human judgment as non-negotiable — reflects both deep technical skill and a practitioner's understanding of what works in mission conditions.</div>
+          <a href="https://www.linkedin.com/in/mafizul/" target="_blank" rel="noopener" class="team-li">in Connect on LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LINKS ───────────────────────────────────────────────────────── -->
+<section id="links" class="section tint">
+  <div class="inner">
+    <div class="sec-ey">Supporting materials &amp; all links</div>
+    <h2 class="sec-h">Everything in one place</h2>
+    <p class="sec-lead">All resources referenced in this submission — technical documentation, source code, the live presentation, and team profiles.</p>
+
+    <div class="link-row" style="border-left:4px solid var(--navy)">
+      <div><div class="lr-cat">Full presentation</div><div class="lr-name">Innovation Moments Slide Deck</div></div>
+      <div class="lr-desc">Complete interactive slide deck presented at the UNMISS Peacekeeping Innovation Moments session — 28 slides with screenshots, QC PDF example, and all five modules demonstrated with real app output.</div>
+      <a href="https://unmiss-human-rights.github.io/unmiss-intelligence-slides/" target="_blank" rel="noopener" class="lr-btn" style="background:var(--navy)">📊 Open →</a>
+    </div>
+    <div class="link-row" style="border-left:4px solid var(--pur)">
+      <div><div class="lr-cat">Technical documentation</div><div class="lr-name">DeepWiki — Full Technical Reference</div></div>
+      <div class="lr-desc">Auto-generated technical wiki from the codebase — architecture diagrams, module-by-module breakdowns, AI pipeline, geocoder design, early warning model, database schema, security design. Searchable and always up to date.</div>
+      <a href="https://deepwiki.com/MafiAtUN/unmiss-intelligence" target="_blank" rel="noopener" class="lr-btn" style="background:var(--pur)">📖 Open →</a>
+    </div>
+    <div class="link-row" style="border-left:4px solid var(--un)">
+      <div><div class="lr-cat">Source code</div><div class="lr-name">Peacekeeping Intelligence App — GitHub</div></div>
+      <div class="lr-desc">Full open-source code for all five modules. Available for review, adaptation, and deployment by any UN mission or agency. Includes setup documentation for new mission deployments.</div>
+      <a href="https://github.com/unmiss-human-rights/unmiss_gis_intelligence" target="_blank" rel="noopener" class="lr-btn" style="background:var(--un)">🔗 Open →</a>
+    </div>
+    <div class="link-row" style="border-left:4px solid #0a66c2">
+      <div><div class="lr-cat">LinkedIn</div><div class="lr-name">Musa Gassama</div></div>
+      <div class="lr-desc">Representative of the High Commissioner for Human Rights &amp; Director (D2), UNMISS Human Rights Division — linkedin.com/in/dr-musa-yerro-gassama-072524254</div>
+      <a href="https://www.linkedin.com/in/dr-musa-yerro-gassama-072524254/" target="_blank" rel="noopener" class="lr-btn" style="background:#0a66c2">in →</a>
+    </div>
+    <div class="link-row" style="border-left:4px solid #0a66c2">
+      <div><div class="lr-cat">LinkedIn</div><div class="lr-name">Mafizul Islam</div></div>
+      <div class="lr-desc">Lead, Information Management Cell, UNMISS Human Rights Division — linkedin.com/in/mafizul</div>
+      <a href="https://www.linkedin.com/in/mafizul/" target="_blank" rel="noopener" class="lr-btn" style="background:#0a66c2">in →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────────────────── -->
+<footer id="footer">
+  <div style="margin-bottom:8px"><b>Peacekeeping Intelligence App</b> · Submitted to UN 2.0 Awards 2026</div>
+  <div>UNMISS Human Rights Division · Information Management Cell · Juba, South Sudan</div>
+  <div style="margin-top:8px">
+    <a href="https://unmiss-human-rights.github.io/unmiss-intelligence-slides/">Presentation</a> &nbsp;·&nbsp;
+    <a href="https://deepwiki.com/MafiAtUN/unmiss-intelligence">Technical Docs</a> &nbsp;·&nbsp;
+    <a href="https://github.com/unmiss-human-rights/unmiss_gis_intelligence">GitHub</a>
+  </div>
+  <div style="margin-top:10px;font-size:9px;opacity:.55">Classification: Up to Confidential · UNMISS internal use and award submission</div>
+</footer>
+
+</body>
+</html>
