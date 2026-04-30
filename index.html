@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>UNMISS HRD — AI & GIS Intelligence · Innovation Moments 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --un:#0072BC;--un-d:#004f84;--un-l:#009EDB;--un-p:#E3F2FB;
+  --navy:#1A2744;--navy-l:#2C3E6B;
+  --amb:#D97706;--amb-bg:#FFFBEB;--amb-b:rgba(217,119,6,.25);
+  --red:#B91C1C;--red-bg:#FEF2F2;--red-b:rgba(185,28,28,.25);
+  --grn:#15803D;--grn-bg:#F0FDF4;--grn-b:rgba(21,128,61,.2);
+  --bg:#EEF2F7;--white:#FFFFFF;
+  --txt:#1E293B;--mut:#64748B;--bdr:#CBD5E1;
+  --r:8px;--sh:0 1px 3px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.05);--sh2:0 8px 24px rgba(0,0,0,.13);
+}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.5}
+a:focus-visible,button:focus-visible,.sb-item:focus-visible,.tab:focus-visible{outline:2px solid var(--un);outline-offset:2px}
+
+/* TOPBAR */
+#topbar{position:fixed;top:0;left:0;right:0;height:44px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:200}
+.tb-l{display:flex;align-items:center;gap:12px}
+.un-seal{width:28px;height:28px;border-radius:50%;background:var(--un);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;letter-spacing:.02em;flex-shrink:0}
+.tb-title{font-size:11px;color:rgba(255,255,255,.65);font-weight:500;letter-spacing:.01em}
+.tb-r{display:flex;gap:6px}
+.gbtn{background:transparent;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);padding:4px 11px;border-radius:4px;font-size:11px;cursor:pointer;font-family:inherit;font-weight:500;transition:.15s}
+.gbtn:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* PROGRESS */
+#pbar{position:fixed;top:44px;left:0;right:0;height:3px;background:rgba(255,255,255,.08);z-index:199}
+#pfill{height:100%;background:linear-gradient(90deg,var(--un-l),var(--un));transition:width .4s ease;width:6.67%}
+
+/* SIDEBAR */
+#sidebar{position:fixed;top:47px;left:0;bottom:0;width:220px;background:var(--navy);overflow-y:auto;z-index:150;display:flex;flex-direction:column;transition:transform .3s ease}
+#sidebar.hidden{transform:translateX(-220px)}
+.sb-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);padding:16px 16px 6px}
+.sb-item{display:flex;align-items:center;gap:8px;padding:8px 16px;cursor:pointer;font-size:11px;color:rgba(255,255,255,.48);border-left:2px solid transparent;transition:.15s;line-height:1.3}
+.sb-item:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.05)}
+.sb-item.on{color:#fff;border-left-color:var(--un-l);background:rgba(0,158,219,.12)}
+.sb-num{font-size:9px;opacity:.45;min-width:18px;font-family:'JetBrains Mono',monospace}
+.sb-foot{margin-top:auto;padding:14px 16px;font-size:10px;color:rgba(255,255,255,.22);line-height:1.55;border-top:1px solid rgba(255,255,255,.06)}
+
+/* STAGE */
+#stage{position:fixed;top:47px;left:220px;right:0;bottom:0;overflow:hidden;transition:left .3s ease}
+#stage.wide{left:0}
+
+/* SLIDES */
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;transform:translateX(28px);overflow-y:auto;padding:32px 44px 76px}
+.slide.on{opacity:1;pointer-events:all;transform:translateX(0)}
+.slide.out{opacity:0;transform:translateX(-28px)}
+.slide::-webkit-scrollbar{width:4px}
+.slide::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:2px}
+
+/* TYPE */
+.ey{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--un-l);margin-bottom:6px}
+.h1{font-family:'Newsreader',Georgia,serif;font-size:2.1rem;line-height:1.14;color:var(--navy);margin-bottom:10px}
+.h2{font-family:'Newsreader',Georgia,serif;font-size:1.5rem;line-height:1.2;color:var(--navy);margin-bottom:8px}
+.h3{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px}
+.lede{font-size:14px;color:var(--mut);line-height:1.65;max-width:78ch;margin-bottom:18px}
+.lede b{color:var(--txt)}
+
+/* CARDS */
+.card{background:#fff;border-radius:var(--r);border:1px solid var(--bdr);padding:16px;box-shadow:var(--sh)}
+.card.un{background:var(--un-p);border-color:rgba(0,114,188,.22)}
+.card.amb{background:var(--amb-bg);border-color:var(--amb-b)}
+.card.red{background:var(--red-bg);border-color:var(--red-b)}
+.card.grn{background:var(--grn-bg);border-color:var(--grn-b)}
+.card.navy{background:var(--navy);color:#fff;border-color:var(--navy-l)}
+.ct{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:5px;letter-spacing:.01em}
+.cb{font-size:12px;color:var(--mut);line-height:1.55}
+.card.navy .ct{color:rgba(255,255,255,.9)}
+.card.navy .cb{color:rgba(255,255,255,.6)}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+
+/* FLOW */
+.flow{display:flex;align-items:center;margin:14px 0}
+.fb{flex:1;background:#fff;border:1px solid var(--bdr);border-radius:6px;padding:11px 8px;text-align:center;box-shadow:var(--sh)}
+.fb.hl{background:var(--un-p);border-color:rgba(0,114,188,.25)}
+.fb .fi{font-size:16px;margin-bottom:3px}
+.fb .fl{font-size:10px;font-weight:700;color:var(--navy);line-height:1.3}
+.fb .fs{font-size:9px;color:var(--mut);margin-top:2px}
+.fa{width:24px;flex-shrink:0;text-align:center;color:var(--un);font-size:13px;font-weight:700}
+
+/* NOTICE */
+.notice{display:flex;gap:11px;padding:11px 14px;border-radius:6px;font-size:12px;margin:10px 0}
+.notice.un{background:var(--un-p);border:1px solid rgba(0,114,188,.18)}
+.notice.amb{background:var(--amb-bg);border:1px solid var(--amb-b)}
+.notice.grn{background:var(--grn-bg);border:1px solid var(--grn-b)}
+.notice.red{background:var(--red-bg);border:1px solid var(--red-b)}
+.ni{font-size:14px;flex-shrink:0;margin-top:1px}
+.nt{font-weight:700;color:var(--txt);margin-bottom:2px;font-size:11px}
+.nb{color:var(--mut);line-height:1.5}
+
+/* STATS */
+.stats{display:flex;gap:11px;flex-wrap:wrap;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--bdr);border-radius:var(--r);padding:13px 16px;box-shadow:var(--sh)}
+.sn{font-size:1.65rem;font-weight:700;color:var(--un);font-family:'JetBrains Mono',monospace;line-height:1}
+.sl{font-size:9px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:6px;border:1px solid var(--bdr);cursor:pointer;font-size:11px;font-weight:600;font-family:inherit;transition:.15s;background:#fff;color:var(--txt)}
+.btn:hover{background:var(--bg)}
+.btn.pri{background:var(--un);color:#fff;border-color:var(--un)}
+.btn.pri:hover{background:var(--un-d);border-color:var(--un-d)}
+
+/* TABS */
+.tabs{border-bottom:2px solid var(--bdr);display:flex;gap:2px;margin-bottom:14px}
+.tab{padding:6px 14px;font-size:11px;font-weight:600;border:none;background:transparent;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-2px;font-family:inherit;transition:.15s}
+.tab.on{color:var(--un);border-bottom-color:var(--un)}
+.tp{display:none}
+.tp.on{display:block}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:12px;align-items:flex-start}
+.st-track{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.st-dot{width:24px;height:24px;border-radius:50%;background:var(--un);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.st-line{width:2px;flex:1;min-height:16px;background:var(--bdr)}
+.st-body{padding-bottom:18px;flex:1}
+.st-title{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.st-desc{font-size:11px;color:var(--mut);line-height:1.5}
+
+/* PILLS */
+.pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:100px;font-size:9px;font-weight:700;letter-spacing:.04em}
+.p-un{background:var(--un-p);color:var(--un-d)}
+.p-amb{background:var(--amb-bg);color:#92400E;border:1px solid var(--amb-b)}
+.p-red{background:var(--red-bg);color:var(--red);border:1px solid var(--red-b)}
+.p-grn{background:var(--grn-bg);color:var(--grn);border:1px solid var(--grn-b)}
+
+/* KV ROWS */
+.kv{display:grid;grid-template-columns:130px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--bdr);font-size:12px}
+.kv:last-child{border-bottom:none}
+.kk{font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);padding-top:1px}
+.kv-v{color:var(--mut);line-height:1.5}
+
+/* CHK LIST */
+.chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--bdr)}
+.chk:last-child{border-bottom:none}
+.ci{font-size:13px;flex-shrink:0;margin-top:1px}
+.ct2{font-size:12px;color:var(--txt);line-height:1.45}
+.ct2 b{color:var(--navy)}
+
+/* MODULE CARDS */
+.mc{background:#fff;border-radius:var(--r);border:1px solid var(--bdr);padding:14px;text-align:center;box-shadow:var(--sh);transition:.2s;cursor:default}
+.mc:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.mi{font-size:24px;margin-bottom:7px}
+.mn{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--un-l);text-transform:uppercase;margin-bottom:3px}
+.mt{font-size:11px;font-weight:700;color:var(--navy);margin-bottom:5px;line-height:1.3}
+.md{font-size:10px;color:var(--mut);line-height:1.45}
+
+/* RISK */
+.risk{display:inline-flex;align-items:center;gap:3px;padding:2px 9px;border-radius:3px;font-size:10px;font-weight:700}
+.rH{background:#FEF2F2;color:#991B1B}
+.rM{background:#FFFBEB;color:#92400E}
+.rL{background:#F0FDF4;color:#166534}
+
+/* NAV */
+#btn-p,#btn-n{position:fixed;bottom:18px;z-index:300;width:38px;height:38px;border-radius:50%;background:var(--un);color:#fff;border:none;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:.2s;box-shadow:var(--sh2)}
+#btn-p{left:14px}
+#btn-n{right:18px}
+#btn-p:hover,#btn-n:hover{background:var(--navy);transform:scale(1.06)}
+#btn-p:disabled,#btn-n:disabled{opacity:.3;cursor:default;transform:none}
+#ctr{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mut);z-index:300;font-family:'JetBrains Mono',monospace;background:#fff;padding:3px 11px;border-radius:100px;border:1px solid var(--bdr);box-shadow:var(--sh)}
+
+/* COVER */
+#s1{background:linear-gradient(138deg,#0d1f40 0%,#1a2744 38%,#0060a8 72%,#009EDB 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:52px 60px;overflow:hidden}
+#s1::before{content:'';position:absolute;top:-100px;right:-60px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(0,158,219,.22) 0%,transparent 65%);pointer-events:none}
+.cov-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);border-radius:100px;padding:5px 13px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:24px}
+.cov-title{font-family:'Newsreader',Georgia,serif;font-size:2.7rem;line-height:1.1;font-weight:500;margin-bottom:10px;max-width:22ch}
+.cov-sub{font-size:13px;color:rgba(255,255,255,.68);line-height:1.65;max-width:56ch;margin-bottom:28px}
+.cov-mods{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:26px}
+.cm{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:3px 9px;font-size:10px;font-weight:500}
+.cov-div{height:1px;background:rgba(255,255,255,.14);margin:20px 0;max-width:540px}
+.spks{display:flex;flex-direction:column;gap:9px}
+.spk{display:flex;align-items:center;gap:11px}
+.sp-av{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.sp-name{font-size:12px;font-weight:600}
+.sp-role{font-size:10px;color:rgba(255,255,255,.58)}
+.cov-date{position:absolute;bottom:44px;right:60px;font-size:11px;color:rgba(255,255,255,.35);font-family:'JetBrains Mono',monospace}
+.cov-emblem{position:absolute;right:56px;top:50%;transform:translateY(-50%);opacity:.05;font-size:260px;pointer-events:none;user-select:none;line-height:1}
+
+/* DEMO TOGGLE */
+.demo-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 16px;background:var(--un);color:#fff;border:none;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s;margin-top:10px}
+.demo-btn:hover{background:var(--un-d)}
+.demo{display:none;margin-top:12px;animation:fu .3s ease}
+.demo.show{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* MAP MOCK */
+.map-mock{background:linear-gradient(135deg,#e0f0fa,#cce5f5);border:2px dashed var(--un-l);border-radius:var(--r);height:160px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;color:var(--un-d);font-size:12px}
+
+/* CHAIN */
+.chain{display:flex;margin:14px 0}
+.ch{flex:1;border:1px solid var(--bdr);border-right:none;background:#fff;padding:12px 10px}
+.ch:last-child{border-right:1px solid var(--bdr);border-radius:0 6px 6px 0}
+.ch:first-child{border-radius:6px 0 0 6px}
+.ch.hl{background:var(--un-p);border-color:rgba(0,114,188,.22)}
+.ch-i{font-size:18px;margin-bottom:5px}
+.ch-t{font-size:10px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.ch-b{font-size:9px;color:var(--mut);line-height:1.45}
+
+hr.rule{border:none;border-top:1px solid var(--bdr);margin:14px 0}
+.quote{border-left:3px solid var(--un);padding:9px 14px;font-size:12px;font-style:italic;color:var(--mut);margin:10px 0;background:var(--un-p);border-radius:0 5px 5px 0}
+.sc{max-height:calc(100vh - 190px);overflow-y:auto;padding-right:5px}
+.sc::-webkit-scrollbar{width:3px}
+.sc::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:2px}
+
+@media (max-width:980px){
+  #sidebar{transform:translateX(-220px)}
+  #sidebar.hidden{transform:translateX(-220px)}
+  #stage{left:0}
+  #btn-p{left:14px}
+  .slide{padding:22px 18px 74px}
+  .g2,.g3,.g4,.g5{grid-template-columns:1fr}
+  .flow,.chain{flex-direction:column;gap:8px}
+  .fa{width:auto;transform:rotate(90deg)}
+}
+
+@media (max-width:680px){
+  .spk-grid{grid-template-columns:1fr}
+  .spk-bg{padding:24px 20px}
+  .spk-ring{width:130px;height:130px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* COVER — WELCOME VERSION */
+.cov-logo-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.cov-logo-wrap{background:rgba(255,255,255,.92);border-radius:8px;padding:5px 12px;display:inline-flex;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.cov-logo{height:50px;object-fit:contain;display:block}
+.cov-welcome{font-family:'Newsreader',Georgia,serif;font-size:5.2rem;font-weight:400;line-height:1;margin-bottom:10px;letter-spacing:-.025em;color:#fff}
+
+/* SPEAKER SLIDE */
+.spk-bg{background:linear-gradient(138deg,#0d1f40 0%,#1a2744 42%,#0060a8 82%,#009EDB 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px 60px;overflow:hidden}
+.spk-slide-ey{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(0,158,219,.9);margin-bottom:8px;text-align:center;position:relative;z-index:1}
+.spk-slide-h{font-family:'Newsreader',Georgia,serif;font-size:1.8rem;font-weight:400;margin-bottom:28px;text-align:center;color:rgba(255,255,255,.88);position:relative;z-index:1}
+.spk-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;width:100%;max-width:800px;position:relative;z-index:1}
+.spk-c{display:flex;flex-direction:column;align-items:center;text-align:center}
+.spk-ring{width:172px;height:172px;border-radius:50%;background:rgba(0,114,188,.22);border:4px solid rgba(0,158,219,.52);box-shadow:0 0 0 8px rgba(0,114,188,.1),0 16px 44px rgba(0,0,0,.4);overflow:hidden;margin-bottom:16px;flex-shrink:0}
+.spk-ring img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:grayscale(100%);display:block}
+.spk-ini{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700;color:rgba(255,255,255,.7);background:rgba(0,114,188,.3)}
+.spk-name{font-family:'Newsreader',Georgia,serif;font-size:1.55rem;font-weight:500;margin-bottom:6px;line-height:1.1;color:#fff}
+.spk-role-txt{font-size:11px;color:rgba(255,255,255,.58);line-height:1.65;max-width:28ch;margin:0 auto 16px}
+.spk-role-txt b{color:rgba(255,255,255,.88);display:block;margin-bottom:2px;font-size:12px}
+.spk-qr-wrap{background:#fff;border-radius:10px;padding:8px;display:inline-block;box-shadow:0 4px 18px rgba(0,0,0,.35);margin-bottom:7px;margin-top:auto}
+.spk-qr-wrap img,.spk-qr-wrap>div{width:116px;height:116px;display:block;border-radius:4px}
+.spk-li-lbl{font-size:9px;color:rgba(255,255,255,.36);letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.spk-li-url{font-size:9.5px;color:rgba(0,158,219,.75);font-family:'JetBrains Mono',monospace}
+.spk-emblem{position:absolute;right:40px;top:50%;transform:translateY(-50%);opacity:.04;font-size:230px;pointer-events:none;-webkit-user-select:none;user-select:none;line-height:1}
+
+/* SECTION DIVIDER SLIDES */
+.sec-bg{background:linear-gradient(138deg,#0d1f40 0%,#1a2744 42%,#0060a8 82%,#009EDB 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:22rem;font-weight:800;line-height:1;color:rgba(255,255,255,.04);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;-webkit-user-select:none;user-select:none;white-space:nowrap;z-index:0}
+.sec-ey{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(0,158,219,.8);margin-bottom:20px;position:relative;z-index:1}
+.sec-title{font-family:'Newsreader',Georgia,serif;font-size:3.6rem;font-weight:400;line-height:1.15;margin-bottom:0;position:relative;z-index:1;max-width:18ch}
+.sec-line{width:64px;height:3px;background:linear-gradient(90deg,var(--un),var(--un-l));border-radius:3px;margin:24px auto;position:relative;z-index:1}
+.sec-sub{font-size:13px;color:rgba(255,255,255,.5);max-width:46ch;line-height:1.75;position:relative;z-index:1}
+
+/* ── SCREENSHOT GALLERY ──────────────────────────────────── */
+.scr-section{margin-top:20px;padding-top:16px;border-top:2px solid var(--bdr)}
+.scr-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--un-l);margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.scr-hint{font-size:10px;color:var(--mut);margin-bottom:10px;display:flex;align-items:center;gap:5px;font-style:italic;line-height:1.4}
+.scr-g{display:grid;gap:11px}
+.scr-g.s1{grid-template-columns:1fr}
+.scr-g.s2{grid-template-columns:1fr 1fr}
+.scr-g.s3{grid-template-columns:1fr 1fr 1fr}
+.scr-g.s4{grid-template-columns:1fr 1fr 1fr 1fr}
+.scr-item{position:relative;border-radius:8px;overflow:hidden;border:2px solid var(--bdr);cursor:zoom-in;box-shadow:var(--sh);background:#f1f5f9;transition:.2s}
+.scr-item:hover{border-color:var(--un-l);box-shadow:var(--sh2);transform:translateY(-2px)}
+.scr-item img{width:100%;height:175px;object-fit:cover;object-position:top center;display:block;transition:.2s}
+.scr-item img.tall{height:230px}
+.scr-cap{padding:8px 10px;font-size:10px;font-weight:600;color:var(--navy);background:#fff;border-top:1px solid var(--bdr);line-height:1.35}
+.scr-cap em{display:block;font-style:normal;font-size:9px;color:var(--mut);margin-top:2px;font-weight:400;line-height:1.4}
+.scr-zoom-badge{position:absolute;top:7px;right:7px;background:rgba(0,0,0,.55);color:#fff;font-size:9px;padding:2px 7px;border-radius:100px;font-weight:600;pointer-events:none;letter-spacing:.03em}
+
+/* ── LIGHTBOX ─────────────────────────────────────────────── */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:10000;display:none;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+#lb.open{display:flex}
+#lb-scroll{max-width:94vw;max-height:84vh;overflow:auto;border-radius:8px;box-shadow:0 8px 60px rgba(0,0,0,.8);background:#fff;cursor:zoom-in}
+#lb-img{display:block;width:100%;height:auto;min-width:700px}
+#lb-meta{margin-top:10px;text-align:center;max-width:80ch}
+#lb-cap{color:rgba(255,255,255,.9);font-size:13px;font-weight:600}
+#lb-tip{color:rgba(255,255,255,.45);font-size:10px;margin-top:5px;line-height:1.6}
+#lb-close{position:fixed;top:14px;right:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:22px;z-index:10001;transition:.15s;line-height:1;font-family:inherit}
+#lb-close:hover{background:rgba(255,255,255,.28)}
+.scr-what{background:var(--un-p);border:1px solid rgba(0,114,188,.18);border-radius:6px;padding:10px 13px;margin-top:10px;font-size:11px;color:var(--txt);line-height:1.55}
+.scr-what b{color:var(--navy)}
+@media(max-width:980px){.scr-g.s3,.scr-g.s4{grid-template-columns:1fr 1fr}.scr-g.s2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header id="topbar" role="banner">
+  <div class="tb-l">
+    <div class="un-seal">UN</div>
+    <div class="tb-title">UNMISS HRD &nbsp;·&nbsp; Peacekeeping Innovation Moments &nbsp;·&nbsp; 29 April 2026</div>
+  </div>
+  <div class="tb-r">
+    <button class="gbtn" onclick="toggleSB()" aria-controls="sidebar" aria-label="Toggle agenda sidebar">☰ Agenda</button>
+    <button class="gbtn" onclick="toggleFS()" aria-label="Toggle fullscreen">⛶ Fullscreen</button>
+  </div>
+</header>
+<div id="pbar" role="progressbar" aria-valuemin="1" aria-valuemax="19" aria-valuenow="1" aria-label="Presentation progress"><div id="pfill"></div></div>
+
+<div id="deck">
+  <nav id="sidebar" class="hidden" aria-label="Slide agenda"><div class="sb-lbl">Agenda</div><div id="sbi"></div><div class="sb-foot">Audience: Human Rights colleagues — UNMISS. Content classification: up to Confidential only.</div></nav>
+
+  <main id="stage" class="wide" role="main">
+
+<!-- ══ SLIDE 1 — COVER ══════════════════════════════════════════ -->
+<section class="slide on" id="s1">
+  <div class="cov-emblem">⊕</div>
+  <div class="cov-logo-bar">
+    <div class="cov-logo-wrap"><img src="images/logo.png" class="cov-logo" alt="UNMISS HRD"></div>
+    <div class="cov-badge">🕊 Peacekeeping &nbsp;·&nbsp; Innovation Moments &nbsp;·&nbsp; 29 April 2026</div>
+  </div>
+  <div class="cov-welcome">Welcome</div>
+  <div class="cov-title">UNMISS HRD Confidential AI &amp; GIS Intelligence</div>
+  <div class="cov-sub">For SitRep and Daily Reporting Quality Control, Early Warning, and Visualization — Human Rights Division, United Nations Mission in South Sudan</div>
+  <div class="cov-mods">
+    <span class="cm">📋 HR Reporting QC</span>
+    <span class="cm">📊 CivCas Database &amp; Analytics</span>
+    <span class="cm">🗺 AI Geocoder &amp; Maps</span>
+    <span class="cm">⚠️ Early Warning</span>
+    <span class="cm">🔍 ACLED Deconfliction</span>
+  </div>
+  <div class="cov-date">Prototype &nbsp;·&nbsp; Piloting Phase &nbsp;·&nbsp; UNMISS HRD</div>
+</section>
+
+<!-- ══ SLIDE 2 — SPEAKERS ════════════════════════════════════════ -->
+<section class="slide spk-bg" id="s-spk">
+  <div class="spk-emblem">⊕</div>
+  <div class="spk-slide-ey">🎤 Today's Presenters</div>
+  <div class="spk-slide-h">Meet the Team</div>
+  <div class="spk-grid">
+
+    <!-- Musa Gassama -->
+    <div class="spk-c">
+      <div class="spk-ring">
+        <img src="images/musa.PNG" alt="Musa Gassama"
+          onerror="this.outerHTML='<div class=&quot;spk-ini&quot;>MG</div>'">
+      </div>
+      <div class="spk-name">Musa Gassama</div>
+      <div class="spk-role-txt">
+        <b>Representative of the High Commissioner for Human Rights &amp; Director (D2)</b>
+        Human Rights Division<br>United Nations Mission in South Sudan (UNMISS)
+      </div>
+      <div class="spk-qr-wrap">
+        <div id="qr-musa" style="width:116px;height:116px;border-radius:8px;overflow:hidden"></div>
+      </div>
+      <div class="spk-li-lbl">Connect on LinkedIn</div>
+      <div class="spk-li-url">linkedin.com/in/dr-musa-yerro-gassama-072524254</div>
+    </div>
+
+    <!-- Mafizul Islam -->
+    <div class="spk-c">
+      <div class="spk-ring">
+        <img src="images/mafizul.jpeg" alt="Mafizul Islam"
+          onerror="this.outerHTML='<div class=&quot;spk-ini&quot;>MI</div>'">
+      </div>
+      <div class="spk-name">Mafizul Islam</div>
+      <div class="spk-role-txt">
+        <b>Lead, Information Management Cell</b>
+        Human Rights Division<br>United Nations Mission in South Sudan (UNMISS)
+      </div>
+      <div class="spk-qr-wrap">
+        <div id="qr-mafizul" style="width:116px;height:116px;border-radius:8px;overflow:hidden"></div>
+      </div>
+      <div class="spk-li-lbl">Connect on LinkedIn</div>
+      <div class="spk-li-url">linkedin.com/in/mafizul</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SLIDE — LINKS & RESOURCES ══════════════════════════════════ -->
+<section class="slide" id="s-links">
+  <div class="ey">Public resources — open now for colleagues and partners</div>
+  <div class="h1">Links &amp; Access</div>
+  <div class="lede">Both products are live and accessible. Share these links with colleagues, partners, and anyone who wants to explore, use, or build on the work — no login required for the dashboard and open-source repositories.</div>
+
+  <div style="display:flex;flex-direction:column;gap:14px;margin-top:6px">
+
+    <!-- App GitHub -->
+    <div class="card navy" style="padding:22px 24px">
+      <div style="display:flex;align-items:flex-start;gap:16px">
+        <div style="font-size:32px;flex-shrink:0;line-height:1;margin-top:2px">⚙️</div>
+        <div style="flex:1">
+          <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,158,219,.75);margin-bottom:5px">Source code · UNMISS HRD IM Cell</div>
+          <div style="font-family:'Newsreader',Georgia,serif;font-size:1.3rem;color:#fff;font-weight:500;margin-bottom:7px;line-height:1.2">UNMISS HRD Intelligence App — GitHub Repository</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.62);line-height:1.6;margin-bottom:14px;max-width:72ch">Full source code for the internal HRD Intelligence prototype — the five modules demonstrated today: SitRep QC, CivCas database &amp; analytics, AI geocoder, maps, early warning, and ACLED deconfliction. Available for UNMISS colleagues and partner missions to review, adapt, and deploy.</div>
+          <a href="https://github.com/unmiss-human-rights/unmiss_gis_intelligence" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.25);color:#fff;padding:8px 18px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;font-family:'JetBrains Mono',monospace;letter-spacing:.01em">🔗&nbsp; github.com/unmiss-human-rights/unmiss_gis_intelligence</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard links — side by side -->
+    <div class="g2">
+      <div class="card un" style="padding:20px">
+        <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--un-d);margin-bottom:5px">Source code · Open source</div>
+        <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.25">Human Rights Quarterly Dashboard — GitHub Repository</div>
+        <div style="font-size:11px;color:var(--mut);line-height:1.6;margin-bottom:14px">Open-source code for the public quarterly report dashboard. Copy, adapt, and publish for other missions or reporting cycles at zero cost using GitHub Pages.</div>
+        <a href="https://github.com/unmiss-human-rights/unmiss-hrd-q4-report-data" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--un);color:#fff;padding:7px 14px;border-radius:5px;font-size:10px;font-weight:700;text-decoration:none;font-family:'JetBrains Mono',monospace;word-break:break-all">🔗&nbsp; github.com/unmiss-human-rights/<br>unmiss-hrd-q4-report-data</a>
+      </div>
+      <div class="card grn" style="padding:20px">
+        <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--grn);margin-bottom:5px">Live · Public access · No login required</div>
+        <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;line-height:1.25">UNMISS Human Rights Quarterly Dashboard — Live Site</div>
+        <div style="font-size:11px;color:var(--mut);line-height:1.6;margin-bottom:14px">Interactive dashboard of the Q4 quarterly report data. Filter by state, violation type, perpetrator category, and period — open in any browser, share freely with partners.</div>
+        <a href="https://unmiss-human-rights.github.io/unmiss-hrd-q4-report-data/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--grn);color:#fff;padding:7px 14px;border-radius:5px;font-size:10px;font-weight:700;text-decoration:none;font-family:'JetBrains Mono',monospace;word-break:break-all">🌐&nbsp; unmiss-human-rights.github.io/<br>unmiss-hrd-q4-report-data/</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ SLIDE — DEEPWIKI & ALL LINKS ════════════════════════════════ -->
+<section class="slide" id="s-docs">
+  <div class="ey">Documentation &amp; complete link directory</div>
+  <div class="h1">Technical Documentation &amp; All Resources</div>
+  <div class="lede">Everything you need to explore, share, or build on this project — the full technical documentation, live products, and source code repositories in one place.</div>
+
+  <div class="sc">
+
+    <!-- ① DEEPWIKI HERO -->
+    <div style="background:linear-gradient(138deg,#0d1f40 0%,#1a2744 45%,#0060a8 85%,#009EDB 100%);border-radius:12px;padding:24px 28px;margin-bottom:16px;position:relative;overflow:hidden">
+      <div style="position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:140px;opacity:.05;pointer-events:none;user-select:none;line-height:1">📖</div>
+      <div style="position:relative;z-index:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span style="background:rgba(0,158,219,.25);border:1px solid rgba(0,158,219,.4);color:rgba(0,158,219,.95);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 10px;border-radius:100px">What is DeepWiki?</span>
+        </div>
+        <div style="font-family:'Newsreader',Georgia,serif;font-size:1.55rem;color:#fff;font-weight:400;margin-bottom:8px;line-height:1.2">DeepWiki — Auto-generated Technical Documentation</div>
+        <div style="font-size:12px;color:rgba(255,255,255,.65);line-height:1.7;max-width:80ch;margin-bottom:6px">
+          <b style="color:rgba(255,255,255,.9)">DeepWiki reads the GitHub repository and automatically builds a full, searchable technical wiki</b> — including architecture diagrams, module-by-module explanations, data flow charts, and function-level documentation. It updates whenever the code changes. Think of it as a living manual for the entire project that anyone can read, search, and link to — no technical background required for the overview pages.
+        </div>
+        <div style="font-size:11px;color:rgba(255,255,255,.45);margin-bottom:16px;line-height:1.6">
+          The UNMISS Intelligence DeepWiki covers: system architecture · all five module designs · AI/NLP pipeline · geocoder logic · early warning scoring model · CivCas database schema · ACLED deconfliction design · security and data sovereignty approach.
+        </div>
+        <a href="https://deepwiki.com/MafiAtUN/unmiss-intelligence" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:var(--un);color:#fff;padding:10px 22px;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;box-shadow:0 4px 18px rgba(0,114,188,.5)">
+          📖 &nbsp;Open full documentation
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:400;opacity:.8;margin-left:4px">deepwiki.com/MafiAtUN/unmiss-intelligence →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ② WHO SHOULD READ IT -->
+    <div class="g3" style="margin-bottom:18px">
+      <div class="card" style="padding:13px">
+        <div class="ct">🛠️ Technical colleagues</div>
+        <div class="cb" style="margin-top:4px">Enough architectural detail to add new modules, adapt the geocoder for another country, or deploy the system for a different mission context.</div>
+      </div>
+      <div class="card" style="padding:13px">
+        <div class="ct">👤 Human rights officers</div>
+        <div class="cb" style="margin-top:4px">Plain-language module pages explain exactly what each component does, what data it uses, and what its limitations are — no programming background required.</div>
+      </div>
+      <div class="card grn" style="padding:13px">
+        <div class="ct">🌐 Partner missions</div>
+        <div class="cb" style="margin-top:4px">The architecture pages identify which parts are South Sudan-specific and which are directly reusable — a starting point for replication in other mission contexts.</div>
+      </div>
+    </div>
+
+    <hr class="rule" style="margin:0 0 16px">
+
+    <!-- ③ COMPLETE LINK DIRECTORY -->
+    <div class="h3" style="margin-bottom:12px">Complete link directory — everything from this presentation</div>
+
+    <div style="display:flex;flex-direction:column;gap:9px">
+
+      <!-- Documentation -->
+      <div style="display:grid;grid-template-columns:140px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--bdr);border-left:4px solid var(--navy);border-radius:6px;padding:11px 14px;box-shadow:var(--sh)">
+        <div>
+          <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)">Documentation</div>
+          <div style="font-size:11px;font-weight:700;color:var(--navy);margin-top:2px;line-height:1.3">UNMISS Intelligence<br>DeepWiki</div>
+        </div>
+        <div style="font-size:10px;color:var(--mut);line-height:1.5">Auto-generated technical wiki — architecture, all five modules, data flows, AI pipelines, database schema, security design. Searchable, always up to date.</div>
+        <a href="https://deepwiki.com/MafiAtUN/unmiss-intelligence" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;background:var(--navy);color:#fff;padding:7px 13px;border-radius:5px;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap">📖 Open →</a>
+      </div>
+
+      <!-- Intelligence App GitHub -->
+      <div style="display:grid;grid-template-columns:140px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--bdr);border-left:4px solid var(--un);border-radius:6px;padding:11px 14px;box-shadow:var(--sh)">
+        <div>
+          <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)">Source code</div>
+          <div style="font-size:11px;font-weight:700;color:var(--navy);margin-top:2px;line-height:1.3">HRD Intelligence App<br>GitHub Repository</div>
+        </div>
+        <div style="font-size:10px;color:var(--mut);line-height:1.5">Full source code for the internal prototype: SitRep QC, CivCas database, AI geocoder, maps, early warning, ACLED deconfliction. Open for review and adaptation by partner missions.</div>
+        <a href="https://github.com/unmiss-human-rights/unmiss_gis_intelligence" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;background:var(--un);color:#fff;padding:7px 13px;border-radius:5px;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap">🔗 Open →</a>
+      </div>
+
+      <!-- Dashboard GitHub -->
+      <div style="display:grid;grid-template-columns:140px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--bdr);border-left:4px solid var(--un);border-radius:6px;padding:11px 14px;box-shadow:var(--sh)">
+        <div>
+          <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)">Source code</div>
+          <div style="font-size:11px;font-weight:700;color:var(--navy);margin-top:2px;line-height:1.3">Quarterly Dashboard<br>GitHub Repository</div>
+        </div>
+        <div style="font-size:10px;color:var(--mut);line-height:1.5">Open-source code for the public quarterly report dashboard. Copy, adapt, and publish for other missions at zero cost using GitHub Pages. No server or hosting budget required.</div>
+        <a href="https://github.com/unmiss-human-rights/unmiss-hrd-q4-report-data" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;background:var(--un);color:#fff;padding:7px 13px;border-radius:5px;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap">🔗 Open →</a>
+      </div>
+
+      <!-- Live dashboard -->
+      <div style="display:grid;grid-template-columns:140px 1fr auto;gap:12px;align-items:center;background:var(--grn-bg);border:1px solid var(--grn-b);border-left:4px solid var(--grn);border-radius:6px;padding:11px 14px;box-shadow:var(--sh)">
+        <div>
+          <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)">Live · Public · No login</div>
+          <div style="font-size:11px;font-weight:700;color:var(--navy);margin-top:2px;line-height:1.3">UNMISS HRD Quarterly<br>Dashboard — Live Site</div>
+        </div>
+        <div style="font-size:10px;color:var(--mut);line-height:1.5">Interactive Q4 quarterly report dashboard. Filter by state, violation type, perpetrator, and period. Open in any browser — share freely with colleagues and partners. No login required.</div>
+        <a href="https://unmiss-human-rights.github.io/unmiss-hrd-q4-report-data/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;background:var(--grn);color:#fff;padding:7px 13px;border-radius:5px;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap">🌐 Open →</a>
+      </div>
+
+      <!-- Presenter links -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+        <div style="display:grid;grid-template-columns:140px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--bdr);border-left:4px solid var(--mut);border-radius:6px;padding:11px 14px;box-shadow:var(--sh)">
+          <div>
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)">LinkedIn</div>
+            <div style="font-size:11px;font-weight:700;color:var(--navy);margin-top:2px;line-height:1.3">Musa Gassama<br><span style="font-weight:400;font-size:10px;color:var(--mut)">Director, UNMISS HRD (D2)</span></div>
+          </div>
+          <div style="font-size:9.5px;color:var(--mut);font-family:'JetBrains Mono',monospace;line-height:1.5;word-break:break-all">linkedin.com/in/dr-musa-yerro-gassama-072524254</div>
+          <a href="https://www.linkedin.com/in/dr-musa-yerro-gassama-072524254/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;background:#0a66c2;color:#fff;padding:7px 13px;border-radius:5px;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap">in →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:140px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--bdr);border-left:4px solid var(--mut);border-radius:6px;padding:11px 14px;box-shadow:var(--sh)">
+          <div>
+            <div style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)">LinkedIn</div>
+            <div style="font-size:11px;font-weight:700;color:var(--navy);margin-top:2px;line-height:1.3">Mafizul Islam<br><span style="font-weight:400;font-size:10px;color:var(--mut)">Lead, IM Cell, UNMISS HRD</span></div>
+          </div>
+          <div style="font-size:9.5px;color:var(--mut);font-family:'JetBrains Mono',monospace;line-height:1.5">linkedin.com/in/mafizul</div>
+          <a href="https://www.linkedin.com/in/mafizul/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;background:#0a66c2;color:#fff;padding:7px 13px;border-radius:5px;font-size:10px;font-weight:700;text-decoration:none;white-space:nowrap">in →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 3 — TWO PROJECTS ═══════════════════════════════════ -->
+<section class="slide" id="s-projects">
+  <div class="ey">Today’s demonstration</div>
+  <div class="h1">We will present two connected projects</div>
+  <div class="lede">Both products are part of the same practical goal: making Human Rights Division data easier to access, analyze, visualize, and use responsibly — while keeping human rights officers at the centre of verification and judgment.</div>
+
+  <div class="g2" style="margin-top:18px">
+    <div class="card un" style="min-height:230px">
+      <div class="ct">01 · Human Rights Quarterly Dashboard</div>
+      <div class="cb">
+        A public-facing data dashboard built from cleared quarterly human rights report data.
+        It helps colleagues and partners explore the published numbers behind the report through
+        filters, charts, maps, and downloadable views.
+      </div>
+      <hr class="rule">
+      <div class="pill p-un">Public information</div>
+      <div class="pill p-grn">Open source</div>
+      <div class="pill p-amb">Reusable by other missions</div>
+    </div>
+
+    <div class="card navy" style="min-height:230px">
+      <div class="ct">02 · UNMISS Human Rights Intelligence App</div>
+      <div class="cb">
+        An internal prototype to support HRD daily work: quality control of reports,
+        CivCas analytics, GIS mapping, early warning, ACLED comparison, and AI-assisted
+        analysis under officer supervision.
+      </div>
+      <hr class="rule" style="border-top-color:rgba(255,255,255,.18)">
+      <div class="pill p-un">Officer-led</div>
+      <div class="pill p-amb">Pilot phase</div>
+      <div class="pill p-red">Not autonomous</div>
+    </div>
+  </div>
+
+  <div class="g4" style="margin-top:14px">
+    <div class="card">
+      <div class="ct">Capacity pressure</div>
+      <div class="cb">Field presence and staffing are reduced, but the mandate and information demands remain high.</div>
+    </div>
+    <div class="card">
+      <div class="ct">Data requests</div>
+      <div class="cb">Partners need public HRD data in formats they can filter, cite, map, and reuse.</div>
+    </div>
+    <div class="card">
+      <div class="ct">Operational speed</div>
+      <div class="cb">Officers spend too much time reformatting, geocoding, and manually preparing repeat products.</div>
+    </div>
+    <div class="card">
+      <div class="ct">Better analysis</div>
+      <div class="cb">Structured data helps reveal trends, hotspots, perpetrator patterns, and early warning signals.</div>
+    </div>
+  </div>
+
+  <div class="notice grn" style="margin-top:18px">
+    <div class="ni">→</div>
+    <div>
+      <div class="nt">The principle</div>
+      <div class="nb">Technology should reduce repetitive work and improve access to evidence. It supports the UN 2.0 and OHCHR 2.0 vision, but it does not replace human rights methodology, verification, or officer-led analysis.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION DIVIDER 0 — OPEN DATA & DASHBOARDS ═══════════════ -->
+<section class="slide sec-bg" id="s-sec0">
+  <div class="sec-num">01</div>
+  <div class="sec-ey">Section 1 of 6</div>
+  <div class="sec-title">UNMISS HRD Open Data &amp; Dashboards</div>
+  <div class="sec-line"></div>
+  <div class="sec-sub">Publicly available data products built by the HRD Information Management Cell — interactive dashboards and open datasets that make UNMISS human rights data accessible to partners and the public.</div>
+</section>
+
+<!-- ══ SLIDE 4 — QUARTERLY DASHBOARD ════════════════════════════ -->
+<section class="slide" id="s-quarterly-dashboard">
+  <div class="ey">Project 01</div>
+  <div class="h1">Human Rights Quarterly Dashboard</div>
+  <div class="lede">A public dashboard for exploring quarterly HRD report data in a more usable, visual, and reusable format.</div>
+
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="ct">What it does</div>
+        <div class="chk"><div class="ci">•</div><div class="ct2">Turns published quarterly report data into an interactive dashboard.</div></div>
+        <div class="chk"><div class="ci">•</div><div class="ct2">Allows users to filter by geography, violation category, perpetrator category, time period, and victim profile.</div></div>
+        <div class="chk"><div class="ci">•</div><div class="ct2">Provides charts, maps, tables, and quick views for colleagues who need the data behind the report.</div></div>
+        <div class="chk"><div class="ci">•</div><div class="ct2">Supports needs assessments, planning, proposals, advocacy, and briefings using already public information.</div></div>
+      </div>
+
+      <div class="notice un" style="margin-top:12px">
+        <div class="ni">🔗</div>
+        <div>
+          <div class="nt">Live dashboard</div>
+          <div class="nb"><a href="https://mafiatun.github.io/unmiss-hrd-q4-report-data/" target="_blank" rel="noopener">mafiatun.github.io/unmiss-hrd-q4-report-data</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card un">
+      <div class="ct">Why it matters</div>
+      <div class="cb">
+        HRD quarterly reports are among the most reliable public human rights data products in South Sudan.
+        But colleagues often need the underlying figures in a form they can filter, compare, and reuse.
+      </div>
+      <hr class="rule">
+      <div class="stats" style="margin-bottom:0">
+        <div class="stat"><div class="sn">1</div><div class="sl">Public source</div></div>
+        <div class="stat"><div class="sn">4</div><div class="sl">Quarterly lens</div></div>
+        <div class="stat"><div class="sn">∞</div><div class="sl">Reusable views</div></div>
+      </div>
+      <div class="quote">A report is read once. A dashboard lets the same public data answer many questions.</div>
+    </div>
+  </div>
+
+  <!-- QUARTERLY DASHBOARD SCREENSHOTS -->
+  <div class="scr-section">
+    <div class="scr-lbl">📸 Screenshots — live dashboard (click to open full size)</div>
+    <div class="scr-hint">💡 Open each screenshot and zoom in to explore the filters, chart types, and map layers. The dashboard is publicly accessible in a browser — no installation needed.</div>
+    <div class="scr-g s4">
+      <div class="scr-item" onclick="openLB('images/screenshots/Quarterly report dashbaord main page.png','Main dashboard page — summary statistics, time-series charts, and navigation filters. Colleagues can filter by state, violation category, perpetrator type, and reporting period to instantly update all charts.')">
+        <img src="images/screenshots/Quarterly report dashbaord main page.png" alt="Dashboard main page">
+        <div class="scr-zoom-badge">🔍 zoom</div>
+        <div class="scr-cap">Main dashboard page<em>Summary statistics, time-series charts, and global filters — all visible at once</em></div>
+      </div>
+      <div class="scr-item" onclick="openLB('images/screenshots/Quarterly report dashbaord - map.png','Interactive map view — incidents plotted on South Sudan administrative boundaries. Users can click counties to drill into local data. Zoom in to read county labels and incident counts.')">
+        <img src="images/screenshots/Quarterly report dashbaord - map.png" alt="Dashboard map view">
+        <div class="scr-zoom-badge">🔍 zoom</div>
+        <div class="scr-cap">Interactive geographic map<em>Click any county to drill into local data — incident counts by location visualised on South Sudan boundaries</em></div>
+      </div>
+      <div class="scr-item" onclick="openLB('images/screenshots/Quarterly report dashbaord by Gender.png','Gender breakdown view — victim demographics broken down by sex and age category. Zoom in to read the percentage splits and absolute numbers across violation types.')">
+        <img src="images/screenshots/Quarterly report dashbaord by Gender.png" alt="Gender breakdown">
+        <div class="scr-zoom-badge">🔍 zoom</div>
+        <div class="scr-cap">Victim gender &amp; demographics<em>Sex and age breakdown across violation types — percentage splits and absolute figures</em></div>
+      </div>
+      <div class="scr-item" onclick="openLB('images/screenshots/Quarterly report dashbaord by Perpetraor.png','Perpetrator category breakdown — which armed actor categories appear most frequently in the quarterly data. Zoom in to see the ranking, percentages, and comparison across periods.')">
+        <img src="images/screenshots/Quarterly report dashbaord by Perpetraor.png" alt="Perpetrator breakdown">
+        <div class="scr-zoom-badge">🔍 zoom</div>
+        <div class="scr-cap">Perpetrator category breakdown<em>Ranked view of armed actor categories — with period-on-period comparison</em></div>
+      </div>
+    </div>
+    <div class="scr-what"><b>What to look for when you zoom in:</b> the filter bar at the top (select any state, violation type, or date range and all charts update instantly) · the colour-coded legend entries in the map · the exact numbers behind each bar · and the download buttons that let colleagues export filtered data to CSV for use in their own reports.</div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 5 — CREATE YOUR OWN ════════════════════════════════ -->
+<section class="slide" id="s-create-dashboard">
+  <div class="ey">Reusable model</div>
+  <div class="h1">How another team can create one like this</div>
+  <div class="lede">The dashboard is open source. A team can copy the code, replace the sample data with its own cleared public data, and publish it for free using GitHub Pages.</div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Basic steps</div>
+      <div class="steps" style="margin-top:8px">
+        <div class="step"><div class="st-track"><div class="st-dot">1</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Copy the GitHub repository</div><div class="st-desc">Start from the existing dashboard source code instead of building from zero.</div></div></div>
+        <div class="step"><div class="st-track"><div class="st-dot">2</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Replace the data</div><div class="st-desc">Use your own approved CSV/JSON data and update the labels, filters, and charts.</div></div></div>
+        <div class="step"><div class="st-track"><div class="st-dot">3</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Publish on GitHub Pages</div><div class="st-desc">GitHub Pages can host this type of static dashboard free of charge.</div></div></div>
+        <div class="step"><div class="st-track"><div class="st-dot">4</div></div><div class="st-body" style="padding-bottom:0"><div class="st-title">Ask for support if needed</div><div class="st-desc">Reach out to Mafizul for a walkthrough — this can be adapted without knowing how to write code.</div></div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="notice un">
+        <div class="ni">🔗</div>
+        <div>
+          <div class="nt">GitHub repository</div>
+          <div class="nb"><a href="https://github.com/unmiss-human-rights/unmiss-hrd-q4-report-data" target="_blank" rel="noopener">github.com/unmiss-human-rights/unmiss-hrd-q4-report-data</a></div>
+        </div>
+      </div>
+
+      <div class="card grn" style="margin-top:12px">
+        <div class="ct">No-cost publishing</div>
+        <div class="cb">For public static dashboards, GitHub Pages can host the site for free. This makes the approach practical for missions and teams that do not have a dedicated web-hosting budget.</div>
+      </div>
+
+      <div class="notice red" style="margin-top:12px">
+        <div class="ni">!</div>
+        <div>
+          <div class="nt">Critical rule</div>
+          <div class="nb"><b>Only use public information that has been cleared by the mission for public release.</b> Do not publish confidential, sensitive, personally identifiable, or unapproved operational data.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 3 — THE CHALLENGE ══════════════════════════════════ -->
+<section class="slide" id="s2">
+  <div class="ey">Context &amp; Motivation</div>
+  <div class="h1">The daily challenge for Human Rights Officers</div>
+  <div class="lede">UNMISS HRD produces <b>daily situation reports</b>, <b>weekly casualty matrices</b>, and <b>thematic analyses</b> under significant time pressure. The bottleneck is never a shortage of information — it is the time spent processing, verifying, and reformatting it.</div>
+  <div class="sc">
+    <div class="g2">
+      <div>
+        <div class="h3" style="margin-bottom:10px">A typical reporting cycle</div>
+        <div class="steps">
+          <div class="step"><div class="st-track"><div class="st-dot">1</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Receive field office dailies</div><div class="st-desc">Word documents from Bentiu, Bor, Malakal, Rumbek, Yei, Wau, Torit, Juba and other field offices arrive by email — in different formats and with varying levels of detail.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">2</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Extract and verify each incident</div><div class="st-desc">Officers check every incident for the <b>5Ws</b> — Who did what, to whom, when, where, how — and for source attribution and appropriate verification language.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">3</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Geolocate incidents</div><div class="st-desc">Location names in field reports (often in local spellings or without coordinates) must be matched to South Sudan's administrative boundaries — county, payam, boma — by hand.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">4</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Compile the division SitRep</div><div class="st-desc">Incidents from all field offices are merged, formatted consistently, and given a quality-controlled comment section before the division daily is finalised.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">5</div><div class="st-line"></div></div><div class="st-body" style="padding-bottom:0"><div class="st-title">Update databases and weekly matrix</div><div class="st-desc">Verified incidents then feed the CivCas database, ACLED deconfliction, and weekly statistical casualty matrix — each requiring separate data entry.</div></div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card amb">
+          <div class="ct">⏱ The bottleneck</div>
+          <div class="cb">The same substantive content — names, dates, locations, violation types — must be re-entered across multiple formats. A significant share of officer time is spent on <b>formatting and re-verification rather than analysis and follow-up action</b>.</div>
+        </div>
+        <div class="card un">
+          <div class="ct">📍 Geographic precision gap</div>
+          <div class="cb">Field reports reference locations by local names that rarely match standardised geodatabases. Manual geocoding requires deep local knowledge and is error-prone under time pressure — especially for officers based in Juba reviewing reports from remote areas.</div>
+        </div>
+        <div class="card" style="border-left:3px solid var(--un)">
+          <div class="ct">📈 Historical data is under-utilised</div>
+          <div class="cb">Years of incident data in HRD records and the ACLED database are not systematically linked for trend analysis or early warning — because building that analysis manually takes too long given daily reporting demands.</div>
+        </div>
+        <div class="notice grn">
+          <div class="ni">💡</div>
+          <div><div class="nt">The core insight</div><div class="nb">If repetitive, rules-based tasks — formatting checks, location matching, data extraction — are handled by software, officers can focus on what matters: <b>substantive analysis, verification, and protection action</b>.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 3 — WHAT THIS IS NOT ═══════════════════════════════ -->
+<section class="slide" id="s3">
+  <div class="ey">Important Framing — Before We Begin</div>
+  <div class="h1">What this tool is — and critically, is not</div>
+  <div class="lede">Establishing boundaries is as important as describing capabilities. This prototype is designed to <b>extend officer capacity</b>, not to replace officer judgment.</div>
+  <div class="sc">
+    <div class="g2" style="gap:16px">
+      <div>
+        <div class="card red" style="margin-bottom:12px">
+          <div class="ct" style="color:var(--red);font-size:13px">✗  What this tool is NOT</div>
+          <div style="margin-top:10px">
+            <div class="kv"><div class="kk">Not autonomous</div><div class="kv-v">Every output is a draft. The tool does not publish, submit, or act without an officer's explicit review and approval.</div></div>
+            <div class="kv"><div class="kk">Not infallible</div><div class="kv-v">AI-generated suggestions may be incomplete or incorrect. Officers must treat all outputs as starting points, not finished products.</div></div>
+            <div class="kv"><div class="kk">Not replacing officers</div><div class="kv-v">The tool handles repetitive formatting and extraction so officers can focus on the substantive human rights work that requires expertise and judgment.</div></div>
+            <div class="kv"><div class="kk">Not for secret records</div><div class="kv-v">Operates with information <b>up to Confidential only</b>. Strictly Confidential or higher-sensitivity records are outside scope.</div></div>
+            <div class="kv"><div class="kk">Not decision-making</div><div class="kv-v">Risk scores, quality flags, and geographic matches are analytical aids — the determination of facts and appropriate action remains with officers.</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card grn" style="margin-bottom:12px">
+          <div class="ct" style="color:var(--grn);font-size:13px">✓  What this tool IS</div>
+          <div style="margin-top:10px">
+            <div class="kv"><div class="kk">A draft assistant</div><div class="kv-v">Produces structured suggestions, QC flags, and draft reports — all of which officers review, edit, and approve before any use.</div></div>
+            <div class="kv"><div class="kk">A prototype in piloting</div><div class="kv-v">Currently being tested and refined within UNMISS HRD. Officer feedback is actively shaping how features evolve.</div></div>
+            <div class="kv"><div class="kk">Human-in-the-loop</div><div class="kv-v">Every workflow has explicit review gates. No output proceeds without deliberate officer approval at each stage.</div></div>
+            <div class="kv"><div class="kk">Privacy-first</div><div class="kv-v">Runs on local UNMISS infrastructure with local language models where possible. No sensitive data sent to external servers by default.</div></div>
+            <div class="kv"><div class="kk">Transparent in reasoning</div><div class="kv-v">Shows which rule was triggered, which location matched and at what confidence, what the model was uncertain about — so officers can calibrate trust.</div></div>
+          </div>
+        </div>
+        <div class="card un">
+          <div class="ct">🔧 Technology used (plain language)</div>
+          <div style="display:flex;flex-direction:column;gap:5px;margin-top:8px">
+            <div style="font-size:12px;color:var(--mut)">🤖 <b style="color:var(--txt)">Local Large Language Models</b> — AI run on UNMISS servers; no data leaves the mission</div>
+            <div style="font-size:12px;color:var(--mut)">🔍 <b style="color:var(--txt)">Natural Language Processing</b> — software that reads and understands human language structure</div>
+            <div style="font-size:12px;color:var(--mut)">📐 <b style="color:var(--txt)">Pattern-matching rules</b> — fast, precise checks for formatting and completeness standards</div>
+            <div style="font-size:12px;color:var(--mut)">🗃️ <b style="color:var(--txt)">Local database (DuckDB)</b> — all incident data stored securely on UNMISS machines only</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 4 — FIVE MODULES OVERVIEW ══════════════════════════ -->
+<section class="slide" id="s4">
+  <div class="ey">Application Overview</div>
+  <div class="h1">Five integrated modules, one platform</div>
+  <div class="lede">The prototype brings five distinct capabilities together in a single secure application — each addressing a specific bottleneck in HRD's daily and weekly workflows.</div>
+  <div class="sc">
+    <div class="g5" style="margin-bottom:18px">
+      <div class="mc"><div class="mi">📋</div><div class="mn">Module 01</div><div class="mt">HR Reporting &amp; Quality Control</div><div class="md">QC daily SitReps, combine field office reports, generate draft revisions with flagged gaps.</div></div>
+      <div class="mc"><div class="mi">📊</div><div class="mn">Module 02</div><div class="mt">CivCas Tracking &amp; Analytics</div><div class="md">Ingest and manage the civilian casualty database, analyse trends, build visualisations.</div></div>
+      <div class="mc"><div class="mi">🗺</div><div class="mn">Module 03</div><div class="mt">AI Geocoder &amp; Maps</div><div class="md">Automatically resolve coordinates for South Sudan locations and generate incident maps.</div></div>
+      <div class="mc"><div class="mi">⚠️</div><div class="mn">Module 04</div><div class="mt">Early Warning System</div><div class="md">Combine HRD and ACLED data to generate county-level risk scores and conflict predictions.</div></div>
+      <div class="mc"><div class="mi">🔍</div><div class="mn">Module 05</div><div class="mt">ACLED Analysis &amp; Deconfliction</div><div class="md">Explore ACLED data and cross-reference against HRD records to identify reporting gaps.</div></div>
+    </div>
+    <div class="card" style="padding:18px;margin-bottom:14px">
+      <div class="h3" style="margin-bottom:12px">How information flows across all five modules</div>
+      <div class="flow">
+        <div class="fb"><div class="fi">📁</div><div class="fl">Field Reports</div><div class="fs">Word, Excel, text</div></div>
+        <div class="fa">→</div>
+        <div class="fb hl"><div class="fi">🤖</div><div class="fl">AI Extraction &amp; QC</div><div class="fs">NLP + LLM + rules</div></div>
+        <div class="fa">→</div>
+        <div class="fb"><div class="fi">👤</div><div class="fl">Officer Review</div><div class="fs">Edit, approve, reject</div></div>
+        <div class="fa">→</div>
+        <div class="fb" style="background:var(--grn-bg);border-color:var(--grn-b)"><div class="fi">✅</div><div class="fl">Verified Output</div><div class="fs">SitRep, map, analysis</div></div>
+        <div class="fa">→</div>
+        <div class="fb"><div class="fi">🗃️</div><div class="fl">Local Database</div><div class="fs">CivCas + ACLED</div></div>
+        <div class="fa">→</div>
+        <div class="fb" style="background:var(--amb-bg);border-color:var(--amb-b)"><div class="fi">📈</div><div class="fl">Early Warning</div><div class="fs">Risk scores, maps</div></div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="notice un"><div class="ni">🔐</div><div><div class="nt">All data stays local</div><div class="nb">The database, language models, and all processing run on UNMISS infrastructure. No incident records are sent to external services.</div></div></div>
+      <div class="notice grn"><div class="ni">🔗</div><div><div class="nt">Modules connect to each other</div><div class="nb">Incidents ingested via CivCas automatically feed the Early Warning model. Geocoding feeds map generation. Everything is integrated.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION DIVIDER 1 — REPORTING INTELLIGENCE ═══════════════ -->
+<section class="slide sec-bg" id="s-sec1">
+  <div class="sec-num">02</div>
+  <div class="sec-ey">Section 2 of 6</div>
+  <div class="sec-title">UNMISS Reporting Intelligence</div>
+  <div class="sec-line"></div>
+  <div class="sec-sub">Daily SitRep quality control, civilian casualty tracking, and AI-assisted extraction — reducing the time officers spend on format and verification so they can focus on analysis.</div>
+</section>
+
+<!-- ══ SLIDE 5 — MODULE 01: REPORTING & QC ══════════════════════ -->
+<section class="slide" id="s5">
+  <div class="ey">Module 01 · Human Rights Reporting &amp; Quality Control</div>
+  <div class="h1">Assisting with SITREP quality control</div>
+  <div class="lede">Officers invest considerable time reviewing field office SitReps for completeness, accuracy of language, source protection, and operational utility. This module automates the checklist — so officers focus on judgment, not formatting.</div>
+  <div class="sc">
+    <div class="g2">
+      <div>
+        <div class="h3" style="margin-bottom:10px">Three sub-modules in this pillar</div>
+        <div class="card" style="margin-bottom:10px;padding:13px">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px"><span style="font-size:15px">✅</span><div class="ct" style="margin:0">Daily SitRep QC Tool</div></div>
+          <div class="cb">Paste any field daily or division-level SitRep. The tool runs a structured quality-control check using NLP and a language model, then produces a <b>revised draft</b> with gap flags shown as placeholders and suggested edits shown as strikethrough learning notes — so officers see both the problem and the standard.</div>
+        </div>
+        <div class="card" style="margin-bottom:10px;padding:13px">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px"><span style="font-size:15px">📂</span><div class="ct" style="margin:0">Daily SitRep Processor</div></div>
+          <div class="cb">Upload multiple field office daily reports (.docx or .txt). The tool merges them into a single combined SitRep draft — extracting headers, highlights, and incident text from each — ready for officer review and download as Word or text.</div>
+        </div>
+        <div class="card" style="padding:13px">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:5px"><span style="font-size:15px">💬</span><div class="ct" style="margin:0">QC Support Notes &amp; Chat</div></div>
+          <div class="cb">Upload a report and generate structured QC notes across all rule categories. Then <b>chat with the report</b> — ask questions such as "Which incidents lack a verifiable source?" or "Summarise all protection incidents in Upper Nile" — using a local language model.</div>
+        </div>
+      </div>
+      <div>
+        <div class="h3" style="margin-bottom:10px">What the QC tool systematically checks</div>
+        <div style="background:#fff;border:1px solid var(--bdr);border-radius:var(--r);padding:14px;box-shadow:var(--sh)">
+          <div class="chk"><div class="ci">🔲</div><div class="ct2"><b>5Ws completeness</b> — Who did what, to whom, when, where, how? Is a source cited? Is verification language present?</div></div>
+          <div class="chk"><div class="ci">⚖️</div><div class="ct2"><b>Facts vs. analysis separation</b> — Does the Comment section add analytical value, or merely restate what is already in the narrative paragraph?</div></div>
+          <div class="chk"><div class="ci">🔍</div><div class="ct2"><b>Verification language proportionality</b> — Are terms like "reportedly", "allegedly", or "confirmed" used in proportion to actual certainty?</div></div>
+          <div class="chk"><div class="ci">🔒</div><div class="ct2"><b>Confidentiality and protection risks</b> — Are there identifying details, survivor names, or information that could enable retaliation against sources?</div></div>
+          <div class="chk"><div class="ci">🗣️</div><div class="ct2"><b>Neutral, operational tone</b> — Is the language appropriate for a UN field report? No editorialising or loaded terminology?</div></div>
+          <div class="chk"><div class="ci">📍</div><div class="ct2"><b>Geographic specificity</b> — Are locations referenced at the appropriate administrative level (state, county, payam)?</div></div>
+        </div>
+        <div class="notice amb" style="margin-top:12px">
+          <div class="ni">🎓</div>
+          <div><div class="nt">Learning-oriented output</div><div class="nb">The revised SitRep uses strikethrough to show changes and placeholders — e.g. <em>[VERIFICATION LANGUAGE NEEDED]</em> — where gaps remain. This helps officers learn the standard, not just fix a single document.</div></div>
+        </div>
+        <div class="notice un">
+          <div class="ni">🔄</div>
+          <div><div class="nt">Two processing stages</div><div class="nb">Stage 1 uses a faster model for incident extraction. Stage 2 uses a more capable model for QC reasoning and rewriting. Officers choose the level.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ★ DAILY QC EXAMPLE PDF — MOST IMPORTANT DEMONSTRATION -->
+    <div style="margin-top:22px;padding-top:18px;border-top:2px solid var(--un-l)">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <div>
+          <div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--un-l);margin-bottom:3px">⭐ Key demonstration — actual tool output</div>
+          <div class="h3" style="margin-bottom:4px">Daily QC Example — real output produced by the tool</div>
+          <div style="font-size:12px;color:var(--mut);max-width:70ch;line-height:1.5">This PDF is an actual output from the SitRep QC module — a real field report put through the tool. Scroll and zoom in to see every QC flag, placeholder, and revised draft annotation exactly as an officer would see them.</div>
+        </div>
+        <a href="images/screenshots/Daily QC Example.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--un);color:#fff;padding:8px 16px;border-radius:6px;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;box-shadow:var(--sh)">⬆ Open full size in new tab</a>
+      </div>
+
+      <div style="border:2px solid var(--un-l);border-radius:10px;overflow:hidden;box-shadow:var(--sh2)">
+        <div style="background:var(--navy);padding:9px 16px;display:flex;align-items:center;justify-content:space-between">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:14px">📄</span>
+            <span style="font-size:10px;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:.05em;text-transform:uppercase">Daily SitRep QC Output — Example Report</span>
+          </div>
+          <span style="font-size:9px;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace">Use Ctrl/Cmd + to zoom · scroll to read the full output</span>
+        </div>
+        <object data="images/screenshots/Daily QC Example.pdf" type="application/pdf" width="100%" height="560" style="display:block;background:#525659">
+          <div style="padding:28px;text-align:center;background:#f8f9fa">
+            <div style="font-size:13px;color:var(--txt);margin-bottom:14px;line-height:1.6">Your browser cannot display the PDF inline. Click below to open it — it is the most detailed demonstration of what the QC tool produces.</div>
+            <a href="images/screenshots/Daily QC Example.pdf" target="_blank" rel="noopener" class="btn pri" style="font-size:12px;padding:9px 22px">📄 Open Daily QC Example PDF</a>
+          </div>
+        </object>
+      </div>
+
+      <div class="scr-what" style="margin-top:12px">
+        <b>What to look for as you scroll through the PDF:</b>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:11px">
+          <div style="display:flex;gap:7px"><span style="color:var(--un);font-weight:700;flex-shrink:0">①</span><div><b>QC flag summary at the top</b> — every issue identified by the tool, categorised by type (5W gap, verification language, Comment quality, tone) with the line or phrase that triggered the flag</div></div>
+          <div style="display:flex;gap:7px"><span style="color:var(--un);font-weight:700;flex-shrink:0">②</span><div><b>Green placeholder boxes in the revised draft</b> — the tool never invents facts; it inserts structured placeholders (e.g. [DATE — DD Month YYYY], [VERIFICATION SOURCE]) exactly where verified information is missing</div></div>
+          <div style="display:flex;gap:7px"><span style="color:var(--un);font-weight:700;flex-shrink:0">③</span><div><b>Strikethrough annotations</b> — phrases that did not meet HRD standards are shown with strikethrough alongside an explanation of what the correct formulation should be, so the officer learns the standard</div></div>
+          <div style="display:flex;gap:7px"><span style="color:var(--un);font-weight:700;flex-shrink:0">④</span><div><b>Comment section rewrite</b> — the original comment is compared to the suggested analytical version, showing what an HRD comment should add (pattern, protection risk, recommended follow-up action) vs. what is typically written under time pressure</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ SLIDE 6 — QC WALK-THROUGH ════════════════════════════════ -->
+<section class="slide" id="s6">
+  <div class="ey">Module 01 · In Practice — An Annotated Example</div>
+  <div class="h1">SitRep quality control — what it looks like step by step</div>
+  <div class="lede">The following illustrates how the tool processes a typical field office report excerpt — flagging issues, explaining why they matter, and producing an annotated revision for the officer.</div>
+  <div class="sc">
+    <div class="tabs">
+      <button class="tab on" onclick="switchTab(this,'t6a')">① Original field draft</button>
+      <button class="tab" onclick="switchTab(this,'t6b')">② QC flags raised</button>
+      <button class="tab" onclick="switchTab(this,'t6c')">③ Revised learning draft</button>
+    </div>
+    <div id="t6a" class="tp on">
+      <div class="g2">
+        <div>
+          <div class="h3" style="margin-bottom:8px">Field office daily — excerpt as received</div>
+          <div style="background:#f8f9fa;border:1px solid var(--bdr);border-radius:6px;padding:16px;font-size:12px;line-height:1.8;font-family:'JetBrains Mono',monospace;color:var(--txt)">
+            <b>JONGLEI STATE</b><br><br>
+            On a recent date, unknown armed men attacked civilians near a village in the greater Pibor area. Several people were killed and properties were looted. UNMISS investigated the matter. Local community members reported the incident.<br><br>
+            <b>Comment:</b> The security situation in Jonglei remains very worrying and requires close monitoring by the Mission.
+          </div>
+          <div class="notice amb" style="margin-top:11px"><div class="ni">⚠️</div><div><div class="nt">Common under time pressure</div><div class="nb">This excerpt captures the core event but does not meet HRD's documentation standards for a verified human rights record — or for a division-level SitRep that will be relied upon for accountability and policy purposes.</div></div></div>
+        </div>
+        <div>
+          <div class="h3" style="margin-bottom:8px">Why precision in field reporting matters</div>
+          <div class="card un" style="margin-bottom:10px;padding:13px">
+            <div class="ct">Without the 5Ws, HRD cannot:</div>
+            <div class="cb" style="display:flex;flex-direction:column;gap:4px;margin-top:6px;font-size:11px">
+              <div>● Attribute the incident to a perpetrator for accountability tracking</div>
+              <div>● Enter a verified casualty figure in the weekly CivCas matrix</div>
+              <div>● Accurately geolocate the incident for mapping or analysis</div>
+              <div>● Assess the protection risk for the affected community</div>
+              <div>● Deconflict against ACLED or compare with other field reports</div>
+            </div>
+          </div>
+          <div class="card" style="border-left:3px solid var(--amb);padding:13px">
+            <div class="ct">The "Comment" problem in UN reporting</div>
+            <div class="cb">A comment saying "security situation remains concerning" restates what the narrative already implies. A good HRD comment explains <em>what pattern</em> this fits, <em>what protection risk</em> it indicates, and <em>what specific action</em> is recommended — adding analytical value that a field note cannot.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="t6b" class="tp">
+      <div class="h3" style="margin-bottom:10px">QC flags automatically identified by the tool</div>
+      <div class="g2">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="card red" style="padding:12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="color:var(--red)">●</span><div class="ct" style="margin:0;color:var(--red)">DATE VAGUE — 5W gap (When)</div></div><div class="cb">"On a recent date" does not meet HRD standards. An exact date (DD Month YYYY) is required. Without it, the incident cannot be placed on a timeline or cross-referenced with other reports.</div></div>
+          <div class="card red" style="padding:12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="color:var(--red)">●</span><div class="ct" style="margin:0;color:var(--red)">LOCATION IMPRECISE — 5W gap (Where)</div></div><div class="cb">"Near a village in the greater Pibor area" does not identify county, payam, or settlement. The incident cannot be geocoded, cannot be placed on a map, and cannot be cross-referenced with other records from the same location.</div></div>
+          <div class="card red" style="padding:12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="color:var(--red)">●</span><div class="ct" style="margin:0;color:var(--red)">VICTIMS UNQUANTIFIED — 5W gap (Who/Whom)</div></div><div class="cb">"Several people killed" cannot be entered into the CivCas database. HRD requires: exact number killed, exact number injured, gender breakdown, and civilian/IHL status categorisation.</div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="card amb" style="padding:12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="color:var(--amb)">●</span><div class="ct" style="margin:0;color:var(--amb)">VERIFICATION LANGUAGE ABSENT</div></div><div class="cb">"Were killed" is stated as established fact without source attribution. Standard requires: "reportedly killed" (attributed to [source]) or "confirmed killed" only where independently corroborated.</div></div>
+          <div class="card amb" style="padding:12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="color:var(--amb)">●</span><div class="ct" style="margin:0;color:var(--amb)">COMMENT ADDS NO ANALYTICAL VALUE</div></div><div class="cb">The comment restates facts already in the narrative. It uses editorial language ("very worrying"). A proper HRD comment adds context, identifies patterns, and recommends follow-up — it does not summarise what the officer already wrote.</div></div>
+          <div class="card amb" style="padding:12px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span style="color:var(--amb)">●</span><div class="ct" style="margin:0;color:var(--amb)">TONE: EDITORIALISED</div></div><div class="cb">"Very worrying" is subjective. UN field reports use neutral, operational language. Assessments of severity belong in the Comment — framed analytically, not emotionally.</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="t6c" class="tp">
+      <div class="g2">
+        <div>
+          <div class="h3" style="margin-bottom:8px">Revised draft — annotated for the officer</div>
+          <div style="background:#f0fdf4;border:1px solid var(--grn-b);border-radius:6px;padding:15px;font-size:11px;line-height:1.8;font-family:'JetBrains Mono',monospace;color:var(--txt)">
+            <b>JONGLEI STATE</b><br><br>
+            On <span style="background:#bbf7d0;border-radius:2px;padding:1px 3px">[DATE — DD Month YYYY]</span>, <span style="background:#bbf7d0;border-radius:2px;padding:1px 3px">[armed group / affiliation if known]</span> reportedly killed <span style="background:#bbf7d0;border-radius:2px;padding:1px 3px">[NUMBER] civilians ([gender/age breakdown])</span> and looted property in <span style="background:#bbf7d0;border-radius:2px;padding:1px 3px">[Village, Payam Payam, Pibor County]</span>, Jonglei State. The incident was reported to UNMISS by <span style="background:#bbf7d0;border-radius:2px;padding:1px 3px">[source — e.g. community leader, HRO patrol]</span> on <span style="background:#bbf7d0;border-radius:2px;padding:1px 3px">[date of report]</span>. <span style="background:#bbf7d0;border-radius:2px;padding:1px 3px">[Verification: state source reliability and any corroboration]</span>.<br><br>
+            <b>Comment:</b> <span style="background:#bbf7d0;border-radius:2px;padding:1px 3px">[Analytical value: pattern of violence in this area? Protection implications for the community? Specific follow-up recommended by HRD? — Do not restate the narrative.]</span>
+          </div>
+          <div class="notice grn" style="margin-top:10px"><div class="ni">✅</div><div><div class="nt">Green highlights = placeholders, not invented facts</div><div class="nb">The tool never fabricates information. It flags gaps with structured placeholders so the officer fills in verified content. The tool's job is to show <em>what is missing</em>, not to guess.</div></div></div>
+        </div>
+        <div>
+          <div class="h3" style="margin-bottom:8px">What the officer does with the revised draft</div>
+          <div class="steps">
+            <div class="step"><div class="st-track"><div class="st-dot">1</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Fill each placeholder with verified facts</div><div class="st-desc">Replace bracketed items from field notes, follow-up calls, or corroborating sources. If information is unavailable, note that explicitly.</div></div></div>
+            <div class="step"><div class="st-track"><div class="st-dot">2</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Write the Comment analytically</div><div class="st-desc">Add context: what pattern does this fit? What protection risk does it indicate? What specific follow-up action does HRD recommend?</div></div></div>
+            <div class="step"><div class="st-track"><div class="st-dot">3</div><div class="st-line"></div></div><div class="st-body" style="padding-bottom:0"><div class="st-title">Approve and integrate</div><div class="st-desc">The completed incident is ready for the division SitRep and, once verified, for entry into the CivCas database for long-term tracking.</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION DIVIDER 2b — CIVCAS ══════════════════════════════ -->
+<section class="slide sec-bg" id="s-sec1b">
+  <div class="sec-num">03</div>
+  <div class="sec-ey">Section 3 of 6</div>
+  <div class="sec-title">Civilian Casualty Database &amp; Analytics</div>
+  <div class="sec-line"></div>
+  <div class="sec-sub">A structured database of civilian casualty incidents sourced from HRD daily reports — with AI-assisted extraction, trend analytics, and interactive visualisation tools for analysis and reporting.</div>
+</section>
+
+<!-- ══ SLIDE 7 — CIVCAS DATABASE ════════════════════════════════ -->
+<section class="slide" id="s7">
+  <div class="ey">Module 02 · Civilian Casualty Tracking Database</div>
+  <div class="h1">A structured, searchable record of civilian casualties</div>
+  <div class="lede">UNMISS HRD tracks civilian casualties systematically — but traditionally this required manual data entry across multiple spreadsheets and was disconnected from trend analysis. This module provides a <b>local, secure database</b> with AI-assisted ingestion and a review-first workflow at every step.</div>
+  <div class="sc">
+    <div class="h3" style="margin-bottom:10px">The full incident ingestion pipeline</div>
+    <div class="chain" style="margin-bottom:18px">
+      <div class="ch"><div class="ch-i">📄</div><div class="ch-t">Weekly Casualty Matrix / Field Report</div><div class="ch-b">Officer uploads the weekly .docx matrix or a field report. AI reads the full document text.</div></div>
+      <div class="ch hl"><div class="ch-i">🤖</div><div class="ch-t">AI Extraction</div><div class="ch-b">Language model parses dates, locations, violation types, perpetrators, and casualty figures from unstructured text.</div></div>
+      <div class="ch"><div class="ch-i">🧑‍💼</div><div class="ch-t">Officer Review Table</div><div class="ch-b">Extracted rows displayed in an editable table. Officer corrects, adds, or removes any row before approving.</div></div>
+      <div class="ch" style="background:var(--grn-bg);border-color:var(--grn-b)"><div class="ch-i">✅</div><div class="ch-t">Approved &amp; Saved</div><div class="ch-b">Verified records written to the local DuckDB database. Audit trail of every edit is preserved.</div></div>
+      <div class="ch" style="background:var(--amb-bg);border-color:var(--amb-b)"><div class="ch-i">🔗</div><div class="ch-t">Feeds Other Modules</div><div class="ch-b">Approved incidents automatically populate Early Warning and ACLED deconfliction — no re-entry needed.</div></div>
+    </div>
+    <div class="g2">
+      <div>
+        <div class="h3" style="margin-bottom:8px">What each incident record captures</div>
+        <div class="card" style="padding:14px">
+          <div class="kv"><div class="kk">Incident ID</div><div class="kv-v">Unique auto-assigned code for cross-referencing with ACLED and field reports</div></div>
+          <div class="kv"><div class="kk">Date &amp; Location</div><div class="kv-v">Exact date; State, County, Payam — all administrative levels; geocoordinates where resolved</div></div>
+          <div class="kv"><div class="kk">Violation type</div><div class="kv-v">Killing, injury, SGBV, abduction, destruction of property — per HRD classification framework</div></div>
+          <div class="kv"><div class="kk">Perpetrator</div><div class="kv-v">Armed group, government forces, unknown — attributed per verified reporting standards</div></div>
+          <div class="kv"><div class="kk">Victims</div><div class="kv-v">Total killed / injured; gender and age breakdown; civilian vs. combatant status under IHL</div></div>
+          <div class="kv"><div class="kk">Source &amp; Verification</div><div class="kv-v">Who reported it, when, and verification level: single source / corroborated / independently confirmed</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="h3" style="margin-bottom:8px">Two pathways for entering incidents</div>
+        <div class="card" style="margin-bottom:10px;padding:13px">
+          <div class="ct">📥 Document upload — bulk ingestion</div>
+          <div class="cb" style="margin-top:5px">Upload the weekly .docx casualty matrix. AI extracts all incidents in one pass and presents them as an editable table. Officer reviews, corrects, and approves row by row. The full audit trail of every change — who edited what and when — is recorded.</div>
+        </div>
+        <div class="card" style="margin-bottom:10px;padding:13px">
+          <div class="ct">✍️ Manual single-entry form</div>
+          <div class="cb" style="margin-top:5px">For incidents received verbally or not yet in a formal document — officers enter via a structured form with controlled-vocabulary dropdowns for violation type, perpetrator group, and verification level. Consistent terminology across all records.</div>
+        </div>
+        <div class="notice un"><div class="ni">📋</div><div><div class="nt">Weekly LLM Review — rapid matrix processing</div><div class="nb">A dedicated sub-module reads the full weekly matrix through a language model, extracts structured data for each incident, and presents it for officer approval. Entry of 20–40 incidents takes minutes, not hours.</div></div></div>
+      </div>
+    </div>
+
+    <!-- CIVCAS DATABASE SCREENSHOTS -->
+    <div class="scr-section">
+      <div class="scr-lbl">📸 Screenshots — data entry interfaces (click to open full size)</div>
+      <div class="scr-hint">💡 Zoom in on the form fields, dropdown menus, and validation indicators to understand how the system enforces consistent terminology across all incident records.</div>
+      <div class="scr-g s2">
+        <div class="scr-item" onclick="openLB('images/screenshots/CivCas Input form.png','Manual incident entry form — every field uses controlled vocabulary dropdowns (violation type, perpetrator category, verification level) so all records use the same terminology. The form enforces the 5Ws and flags mandatory fields before saving. Zoom in to read the field labels and dropdown options.')">
+          <img src="images/screenshots/CivCas Input form.png" alt="CivCas input form" class="tall">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Manual incident entry form<em>Every field has a controlled vocabulary dropdown — violation type, perpetrator group, verification level. Mandatory fields are enforced before saving so no record enters the database incomplete.</em></div>
+        </div>
+        <div class="scr-item" onclick="openLB('images/screenshots/CivCas Location.png','Location resolution within data entry — officer types a location name as it appears in the field report, the AI geocoder immediately resolves it to state, county, payam and assigns geocoordinates with a confidence score. Low-confidence matches are flagged in amber. Zoom in to see the confidence indicator and the matched administrative hierarchy.')">
+          <img src="images/screenshots/CivCas Location.png" alt="CivCas location resolver" class="tall">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Location resolver — inline geocoding<em>Type the location name from the field report. The geocoder returns state → county → payam → coordinates and a confidence score in real time. Amber = manual verification recommended.</em></div>
+        </div>
+      </div>
+      <div class="scr-what"><b>What to look for when you zoom in:</b> the dropdown options in the "Violation type" and "Perpetrator group" fields — these enforce the HRD classification framework so every record uses the same taxonomy · the "Verification level" selector (single source / corroborated / independently confirmed) · and the confidence score badge on the location match, which tells the officer exactly how certain the geocoder is before they commit the coordinates to the record.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 8 — CIVCAS ANALYTICS ══════════════════════════════ -->
+<section class="slide" id="s8">
+  <div class="ey">Module 02 · Analytics &amp; Visualisation</div>
+  <div class="h1">Turning casualty records into analytical insight</div>
+  <div class="lede">Once incidents are in the database, the <b>CivCas Explorer</b> and <b>Visual Builder</b> allow officers to filter, analyse, and visualise patterns — in plain English, with no technical skills required.</div>
+  <div class="sc">
+    <div class="g2" style="margin-bottom:14px">
+      <div>
+        <div class="h3" style="margin-bottom:8px">CivCas Explorer — structured filtering and charts</div>
+        <div class="card" style="padding:14px;margin-bottom:10px">
+          <div class="cb" style="margin-bottom:10px">Filter the full incident database by any combination of dimensions:</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px">
+            <span class="pill p-un">📅 Date range</span><span class="pill p-un">🗺 State / County</span><span class="pill p-un">⚡ Violation type</span><span class="pill p-un">👤 Perpetrator group</span><span class="pill p-un">👥 Victim gender</span><span class="pill p-un">🔢 Casualty threshold</span><span class="pill p-un">📋 Verification level</span>
+          </div>
+          <div class="cb">Filtered results display as interactive charts, summary tables, and a downloadable CSV. No programming or database knowledge required from the officer.</div>
+        </div>
+        <div class="h3" style="margin-bottom:8px">What the Explorer reveals</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="notice un" style="margin:0"><div class="ni">📊</div><div><div class="nb"><b>Temporal trends</b> — incidents and fatalities by month, identifying seasonal spikes and escalation patterns</div></div></div>
+          <div class="notice un" style="margin:0"><div class="ni">🗺</div><div><div class="nb"><b>Geographic concentration</b> — which counties are most affected and how this shifts over reporting periods</div></div></div>
+          <div class="notice un" style="margin:0"><div class="ni">⚡</div><div><div class="nb"><b>Violation breakdown</b> — relative prevalence of killing, SGBV, abduction, and property destruction</div></div></div>
+          <div class="notice un" style="margin:0"><div class="ni">👤</div><div><div class="nb"><b>Perpetrator attribution</b> — which armed actors appear most frequently in verified HRD records</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="h3" style="margin-bottom:8px">Visual Builder — ask the data in plain English</div>
+        <div class="card amb" style="padding:13px;margin-bottom:10px">
+          <div class="ct">What is the Visual Builder?</div>
+          <div class="cb" style="margin-top:5px">Officers type a plain-English question. The system interprets it, queries the database, and generates the appropriate chart or table — automatically. No SQL, no Excel formulas, no technical knowledge required.</div>
+        </div>
+        <div class="h3" style="margin-bottom:8px">Example questions officers have used</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="background:#fff;border:1px solid var(--bdr);border-radius:6px;padding:10px 12px;font-size:12px">
+            <span style="color:var(--un);font-weight:700">Q:</span> "Show monthly civilian killings in Jonglei State for 2024"
+            <div style="color:var(--mut);font-size:10px;margin-top:2px">→ Bar chart: incidents by month, filtered to Jonglei + killing violation type</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--bdr);border-radius:6px;padding:10px 12px;font-size:12px">
+            <span style="color:var(--un);font-weight:700">Q:</span> "Which perpetrator groups are responsible for the most SGBV incidents?"
+            <div style="color:var(--mut);font-size:10px;margin-top:2px">→ Ranked bar chart: perpetrator group breakdown for SGBV violation category</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--bdr);border-radius:6px;padding:10px 12px;font-size:12px">
+            <span style="color:var(--un);font-weight:700">Q:</span> "Compare total casualties by state — Q1 vs Q2 2024"
+            <div style="color:var(--mut);font-size:10px;margin-top:2px">→ Grouped bar chart: all states, two quarter columns, total casualties per period</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--bdr);border-radius:6px;padding:10px 12px;font-size:12px">
+            <span style="color:var(--un);font-weight:700">Q:</span> "Show all abduction incidents involving children in Western Equatoria"
+            <div style="color:var(--mut);font-size:10px;margin-top:2px">→ Filtered table + map of matching incidents, exportable to CSV</div>
+          </div>
+        </div>
+        <div class="notice grn" style="margin-top:10px"><div class="ni">💾</div><div><div class="nt">Save and reuse analyses</div><div class="nb">Visual Builder runs are saved with their parameters. Officers re-run the same analysis next week with updated data — no need to retype the query. Analyses accumulate over time as a reusable library.</div></div></div>
+      </div>
+    </div>
+
+    <!-- CIVCAS ANALYTICS SCREENSHOTS -->
+    <div class="scr-section">
+      <div class="scr-lbl">📸 Screenshots — analytics, trends, and visual builder (click to open full size)</div>
+      <div class="scr-hint">💡 These screenshots show the full analytical toolkit available once incidents are in the database. Zoom in to see filter controls, chart labels, axis values, and the AI chat conversation panel.</div>
+      <div class="scr-g s2">
+        <div class="scr-item" onclick="openLB('images/screenshots/CivCas Explorer.png','CivCas Explorer — the main filtering and analysis interface. Officers select any combination of state, county, violation type, perpetrator group, victim gender, date range, and casualty threshold. All charts update instantly. Zoom in to see the full set of filter controls and the downloadable CSV button in the top-right corner of each chart.')">
+          <img src="images/screenshots/CivCas Explorer.png" alt="CivCas Explorer">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">CivCas Explorer — multi-dimensional filtering<em>State · county · violation type · perpetrator group · date range · victim gender — any combination, charts update instantly. Results exportable to CSV.</em></div>
+        </div>
+        <div class="scr-item" onclick="openLB('images/screenshots/CivCas Trend.png','Trend analysis — monthly incident and fatality counts plotted over the selected period. The line chart reveals seasonal spikes, escalation periods, and long-term patterns that are invisible in individual daily reports. Zoom in to read the month labels and exact fatality counts on the axes.')">
+          <img src="images/screenshots/CivCas Trend.png" alt="CivCas Trend analysis">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Trend analysis — monthly patterns<em>Incident and fatality counts by month reveal seasonal spikes, escalation periods, and long-term patterns invisible in individual reports</em></div>
+        </div>
+        <div class="scr-item" onclick="openLB('images/screenshots/CivCas Visual bulder with chat.png','Visual Builder with AI chat — officer types a plain-English question in the chat panel on the right The AI interprets the request, queries the database, and generates the appropriate chart in the main panel automatically. Zoom in to read the chat conversation and see the generated chart alongside it.')">
+          <img src="images/screenshots/CivCas Visual bulder with chat.png" alt="Visual Builder with AI chat">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Visual Builder — plain-English queries<em>Type any analytical question. AI interprets it, queries the database, and generates the chart automatically — no SQL, no Excel formulas, no technical knowledge required.</em></div>
+        </div>
+        <div class="scr-item" onclick="openLB('images/screenshots/CivCas Map.png','CivCas incident map — incidents from the filtered database plotted on South Sudan administrative boundaries. Colour-coded by violation type or perpetrator group. Bubble size indicates incident volume at each location. Zoom in to read county names, incident counts, and the colour legend.')">
+          <img src="images/screenshots/CivCas Map.png" alt="CivCas Map view">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Filtered incident map within Explorer<em>Filtered records plotted on South Sudan boundaries — colour by violation type or perpetrator · bubble size = incident volume at each location</em></div>
+        </div>
+      </div>
+      <div class="scr-what"><b>What to look for when you zoom in:</b> the filter sidebar in the Explorer showing every dimension available for cross-filtering · the exact month-by-month numbers in the trend chart · the AI chat panel in the Visual Builder showing the plain-English question and the generated response alongside the chart · and in the map, the colour legend that links each bubble to its violation or perpetrator category.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION DIVIDER 2 — GIS ASSISTANT ════════════════════════ -->
+<section class="slide sec-bg" id="s-sec2">
+  <div class="sec-num">04</div>
+  <div class="sec-ey">Section 4 of 6</div>
+  <div class="sec-title">UNMISS HRD GIS Assistant</div>
+  <div class="sec-line"></div>
+  <div class="sec-sub">AI-powered geocoding resolves South Sudan location names to coordinates. Incident maps visualise patterns across states, counties, and field office zones — ready for reports in seconds.</div>
+</section>
+
+<!-- ══ SLIDE 9 — AI GEOCODER ════════════════════════════════════ -->
+<section class="slide" id="s9">
+  <div class="ey">Module 03 · AI-Powered Geocoder</div>
+  <div class="h1">Finding coordinates for South Sudan locations — automatically</div>
+  <div class="lede">Field reports reference locations by local names, variant spellings, and relative descriptions. This module translates those references into precise geographic coordinates using a <b>layered resolution system</b> built specifically for South Sudan's administrative geography.</div>
+  <div class="sc">
+    <div class="g2">
+      <div>
+        <div class="h3" style="margin-bottom:8px">How the geocoder resolves a location</div>
+        <div class="steps">
+          <div class="step"><div class="st-track"><div class="st-dot">1</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Text normalisation</div><div class="st-desc">Cleans input: removes diacritics, standardises spacing, handles abbreviations ("Co." → "County", "Cty" → "County"). Levels the field for matching.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">2</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Exact match against admin database</div><div class="st-desc">Searches across 10 states, 78+ counties, hundreds of payams, bomas, and villages in the UNMISS administrative geodatabase — most specific level prioritised.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">3</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Fuzzy matching for variant spellings</div><div class="st-desc">If no exact match, fuzzy string matching handles spelling variations: "Wunjor" vs "Wungjor", "Renk" vs "Rink", common transliteration differences in Juba Arabic and Dinka place names.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">4</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">AI-assisted resolution</div><div class="st-desc">For ambiguous cases, an AI model interprets geographic context clues: "north of Bor" or "along the Sobat River" narrow the match area without requiring a precise name.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">5</div><div class="st-line"></div></div><div class="st-body" style="padding-bottom:0"><div class="st-title">Confidence score returned</div><div class="st-desc">Every result includes a confidence score (0–100%) and the full administrative hierarchy — so officers know exactly when to verify manually before using for reporting.</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="h3" style="margin-bottom:8px">Example — single location resolution</div>
+        <div style="background:#f8f9fa;border:1px solid var(--bdr);border-radius:6px;padding:14px;margin-bottom:12px">
+          <div style="font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;font-weight:700">Input text</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--txt);line-height:1.6;border-left:3px solid var(--un);padding-left:10px">"An incident was reported near Wunjor, in Fashoda County, attributed to members of a local armed group..."</div>
+          <hr class="rule" style="margin:10px 0">
+          <div style="font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;font-weight:700">Geocoder output</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+            <div style="background:#fff;border:1px solid var(--bdr);border-radius:4px;padding:7px"><div style="font-size:9px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em">State</div><div style="font-weight:700;color:var(--navy);font-size:13px">Upper Nile</div></div>
+            <div style="background:#fff;border:1px solid var(--bdr);border-radius:4px;padding:7px"><div style="font-size:9px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em">County</div><div style="font-weight:700;color:var(--navy);font-size:13px">Fashoda</div></div>
+            <div style="background:#fff;border:1px solid var(--bdr);border-radius:4px;padding:7px"><div style="font-size:9px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em">Latitude</div><div style="font-weight:700;color:var(--navy);font-family:'JetBrains Mono',monospace">9.8833° N</div></div>
+            <div style="background:#fff;border:1px solid var(--bdr);border-radius:4px;padding:7px"><div style="font-size:9px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em">Longitude</div><div style="font-weight:700;color:var(--navy);font-family:'JetBrains Mono',monospace">32.1167° E</div></div>
+            <div style="background:var(--grn-bg);border:1px solid var(--grn-b);border-radius:4px;padding:7px;grid-column:1/-1"><div style="font-size:9px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em">Confidence</div><div style="font-weight:700;color:var(--grn)">92% · Exact county + fuzzy village match</div></div>
+          </div>
+        </div>
+        <div class="h3" style="margin-bottom:8px">Batch geocoding — from Excel files</div>
+        <div class="card un" style="padding:13px">
+          <div class="ct">Upload a spreadsheet with a location column</div>
+          <div class="cb" style="margin-top:5px">The geocoder processes every row in one pass — returning latitude, longitude, matched administrative hierarchy, and confidence score for each location. Output is a new Excel file ready for the Maps module or external GIS software.</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px">
+            <span class="pill p-un">Accepts .xlsx and .csv</span>
+            <span class="pill p-un">Processes hundreds of rows</span>
+            <span class="pill p-un">Low-confidence rows flagged for manual review</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GEOCODER SCREENSHOT -->
+    <div class="scr-section">
+      <div class="scr-lbl">📸 Screenshot — batch geocoder with manual review queue (click to open full size)</div>
+      <div class="scr-hint">💡 This is a long screenshot — open it and scroll down or zoom in to see the full review table, confidence score column, and the amber-flagged rows that need manual verification before the officer can approve and export.</div>
+      <div class="scr-g s1">
+        <div class="scr-item" onclick="openLB('images/screenshots/Batch geocoder with manual review.png','Batch geocoder with manual review queue — upload a spreadsheet with a location column, the geocoder resolves every row and returns: matched place name, state, county, payam, latitude, longitude, and a confidence score (0-100%). Rows below the confidence threshold are highlighted in amber and held in a review queue. The officer corrects or confirms each flagged row before the final export is generated. Zoom in to read the confidence scores and see which rows are flagged.')">
+          <img src="images/screenshots/Batch geocoder with manual review.png" alt="Batch geocoder with manual review" class="tall">
+          <div class="scr-zoom-badge">🔍 zoom — scroll the full table</div>
+          <div class="scr-cap">Batch geocoding — full review pipeline<em>Upload a spreadsheet → every location resolved with coordinates, administrative hierarchy, and confidence score → low-confidence rows flagged amber for officer verification → officer approves or corrects → clean export generated.</em></div>
+        </div>
+      </div>
+      <div class="scr-what"><b>What to look for when you zoom in:</b> the Confidence % column showing scores for each row · the amber highlight on low-confidence rows held in the manual review queue · the State → County → Payam columns showing the full administrative hierarchy resolved for each location name · and the Export button that generates a clean geocoded spreadsheet ready for the Maps module or external GIS software.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 10 — MAPS ═══════════════════════════════════════════ -->
+<section class="slide" id="s10">
+  <div class="ey">Module 03 · Incident Maps</div>
+  <div class="h1">Standard incident maps and AI-assisted custom mapping</div>
+  <div class="lede">The Maps module generates publication-quality incident maps for HRD reporting — both through standard templates and an <b>AI chat interface</b> for custom requests. No GIS software or cartographic expertise required from officers.</div>
+  <div class="sc">
+    <div class="h3" style="margin-bottom:10px">Three standard map types — ready in seconds</div>
+    <div class="g3" style="margin-bottom:16px">
+      <div class="card" style="padding:14px">
+        <div style="font-size:24px;margin-bottom:8px">🔵</div>
+        <div class="ct">Perpetrator Bubble Map</div>
+        <div class="cb" style="margin-top:5px">Bubble size = number of incidents. Bubble colour = perpetrator group (government security forces, non-state armed group, unknown actor). Immediately shows <em>who</em> is responsible — where, and at what scale.</div>
+      </div>
+      <div class="card" style="padding:14px">
+        <div style="font-size:24px;margin-bottom:8px">🟠</div>
+        <div class="ct">Violation Type Bubble Map</div>
+        <div class="cb" style="margin-top:5px">Bubble size = number of incidents. Bubble colour = violation category (killing, SGBV, abduction, destruction of property). Reveals the <em>nature</em> of human rights violations across South Sudan's geography.</div>
+      </div>
+      <div class="card" style="padding:14px">
+        <div style="font-size:24px;margin-bottom:8px">🔥</div>
+        <div class="ct">Hotspot Density Map</div>
+        <div class="cb" style="margin-top:5px">Heat map showing incident concentration by location and time period. Identifies emerging hotspots and areas of sustained high-intensity activity — directly useful for Mission resource and patrol planning.</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div>
+        <div class="h3" style="margin-bottom:8px">AI chat for custom map requests</div>
+        <div class="card amb" style="margin-bottom:10px;padding:13px">
+          <div class="ct">"Chat with Maps" — describe what you need</div>
+          <div class="cb" style="margin-top:5px">Officers describe their map request in plain English. The AI interprets it, selects the appropriate map type and filters, queries the database, and generates the map — no technical parameters needed.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="background:#fff;border:1px solid var(--bdr);border-radius:6px;padding:10px 12px;font-size:12px">
+            <span style="color:var(--un);font-weight:700">Request:</span> "Create a hotspot map for Jonglei State, January–March 2024"
+            <div style="color:var(--mut);font-size:10px;margin-top:2px">→ Generates hotspot map, filtered to Jonglei, Q1 2024, exported as PDF + PNG</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--bdr);border-radius:6px;padding:10px 12px;font-size:12px">
+            <span style="color:var(--un);font-weight:700">Request:</span> "Show me SGBV incidents in Upper Nile for the last six months, colour by county"
+            <div style="color:var(--mut);font-size:10px;margin-top:2px">→ Violation map filtered to SGBV + Upper Nile + 6-month window, colour-coded by county</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--bdr);border-radius:6px;padding:10px 12px;font-size:12px">
+            <span style="color:var(--un);font-weight:700">Request:</span> "Perpetrator map showing government forces incidents only, all states, 2023"
+            <div style="color:var(--mut);font-size:10px;margin-top:2px">→ Perpetrator bubble map filtered to government forces attribution, national scope, 2023</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="h3" style="margin-bottom:8px">Map workflow from data to report</div>
+        <div class="steps">
+          <div class="step"><div class="st-track"><div class="st-dot">1</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Connect incident data</div><div class="st-desc">Upload a geocoded Excel file or connect directly to the CivCas database — the Geocoder has already prepared coordinates for all records.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">2</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Select template or describe in chat</div><div class="st-desc">Use a standard template with point-and-click filters, or describe the custom map in plain English to the AI assistant.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">3</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Review and adjust instantly</div><div class="st-desc">Preview the generated map. Adjust time period, administrative level, or colour scheme — the map regenerates in seconds.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">4</div><div class="st-line"></div></div><div class="st-body" style="padding-bottom:0"><div class="st-title">Export and archive</div><div class="st-desc">Export as PDF or PNG for reports and briefings. Maps are saved to a searchable catalog — retrievable and reusable for future reporting cycles.</div></div></div>
+        </div>
+        <div class="notice un" style="margin-top:8px"><div class="ni">🗺</div><div><div class="nt">South Sudan admin boundaries pre-loaded</div><div class="nb">State, county, payam, and boma boundaries from UNMISS geodata are built in — maps automatically show the correct administrative context for South Sudan without any manual setup.</div></div></div>
+      </div>
+    </div>
+
+    <!-- MAPS SCREENSHOTS -->
+    <div class="scr-section">
+      <div class="scr-lbl">📸 Screenshots — map creation interface and generated maps (click to open full size)</div>
+      <div class="scr-hint">💡 These are publication-quality maps generated directly by the app in seconds. Open each one and zoom in to read county labels, legend entries, bubble sizes, and the colour coding that distinguishes perpetrator groups or violation types.</div>
+      <div class="scr-g s2">
+        <div class="scr-item" onclick="openLB('images/screenshots/Create map module.png','Map creation module — the interface where officers set up a map. Select map type (hotspot / by perpetrator / by violation), apply date filters, choose the administrative level, and pick colour scheme. The AI chat panel on the right accepts plain-English requests. Zoom in to see the full set of controls and the AI conversation panel.')">
+          <img src="images/screenshots/Create map module.png" alt="Map creation interface">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Map creation interface<em>Select type, set date and geographic filters, describe custom requests in plain English — map generates in seconds ready for export</em></div>
+        </div>
+        <div class="scr-item" onclick="openLB('images/screenshots/Automated map preapred - hotspots.png','Automated hotspot density map — heat overlay showing incident concentration across South Sudan. Darker / more intense areas represent higher incident density. The map is ready for direct use in HRD reports and briefings. Zoom in to read the county names and see how the heat gradient identifies emerging hotspots.')">
+          <img src="images/screenshots/Automated map preapred - hotspots.png" alt="Hotspot density map">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Automated hotspot density map<em>Heat overlay identifies incident concentration across states and counties — directly useful for patrol planning and resource prioritisation</em></div>
+        </div>
+        <div class="scr-item" onclick="openLB('images/screenshots/Automated map preapred by perpetrator group.png','Map of incidents by perpetrator group — bubble size represents incident volume; colour represents the responsible armed actor category (government security forces, non-state armed group, unknown). Immediately shows who is responsible for violence, where, and at what scale. Zoom in to read the legend, county labels, and bubble sizes.')">
+          <img src="images/screenshots/Automated map preapred by perpetrator group.png" alt="Perpetrator group map">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Incidents by perpetrator group<em>Bubble size = incident count · Colour = armed actor category — shows who is responsible for violence, where, and at what scale. Legend visible top-right.</em></div>
+        </div>
+        <div class="scr-item" onclick="openLB('images/screenshots/Automated map preapred by violation.png','Map of incidents by violation type — colour-coded bubbles show where killing, SGBV, abduction, and property destruction are occurring across South Sudan. Each colour in the legend corresponds to a violation category per the HRD classification framework. Zoom in to read the county names, incident counts, and the full colour legend.')">
+          <img src="images/screenshots/Automated map preapred by violation.png" alt="Violation type map">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Incidents by violation type<em>Each colour = one HRD violation category (killing, SGBV, abduction, property destruction) — geographic distribution of the nature of human rights violations across all states</em></div>
+        </div>
+      </div>
+      <div class="scr-what"><b>What to look for when you zoom in:</b> the colour legend in the top-right of each map — every category is colour-coded to the HRD classification framework · the bubble sizes showing incident volume concentration at county level · the state and county boundary lines from UNMISS geodata · and the title/date footer on each map that makes it ready to include in a report or briefing without modification.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ SECTION DIVIDER 3 — EARLY WARNING ════════════════════════ -->
+<section class="slide sec-bg" id="s-sec3">
+  <div class="sec-num">05</div>
+  <div class="sec-ey">Section 5 of 6</div>
+  <div class="sec-title">Machine Learning Based Early Warning</div>
+  <div class="sec-line"></div>
+  <div class="sec-sub">Combining HRD casualty records with ACLED conflict data, the Early Warning system generates county-level risk scores to surface emerging threats before they escalate.</div>
+</section>
+
+<!-- ══ SLIDE 11 — EARLY WARNING ══════════════════════════════════ -->
+<section class="slide" id="s11">
+  <div class="ey">Module 04 · Early Warning System</div>
+  <div class="h1">Anticipating conflict risk before it becomes a crisis</div>
+  <div class="lede">The Early Warning module combines years of <b>UNMISS HRD civilian casualty records</b> with <b>ACLED conflict event data</b> to generate county-level risk scores — helping officers and management prioritise attention and resources before situations escalate.</div>
+  <div class="sc">
+    <div class="g2" style="margin-bottom:14px">
+      <div>
+        <div class="h3" style="margin-bottom:8px">How risk scores are calculated — in plain terms</div>
+        <div class="card" style="padding:14px;margin-bottom:10px">
+          <div class="cb" style="margin-bottom:10px">Each county receives a composite risk score based on five dimensions:</div>
+          <div class="kv"><div class="kk">Frequency</div><div class="kv-v">How many incidents occurred in this county over the selected period — relative to its historical baseline</div></div>
+          <div class="kv"><div class="kk">Recency</div><div class="kv-v">Were incidents recent? A county with 10 incidents last month scores higher than one with 10 incidents over a year</div></div>
+          <div class="kv"><div class="kk">Severity</div><div class="kv-v">Total fatalities and persons affected — weighted for mass-casualty events</div></div>
+          <div class="kv"><div class="kk">Trend</div><div class="kv-v">Is violence increasing, decreasing, or stable compared to the previous equivalent period?</div></div>
+          <div class="kv"><div class="kk">Seasonality</div><div class="kv-v">Does this county historically experience violence during this season? (South Sudan's dry and rainy seasons have distinct conflict patterns)</div></div>
+        </div>
+        <div class="h3" style="margin-bottom:8px">Risk bands — what they mean for officers</div>
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:10px;background:#FEF2F2;border:1px solid rgba(185,28,28,.2);border-radius:6px;padding:10px 14px">
+            <span class="risk rH" style="min-width:60px;justify-content:center">HIGH</span>
+            <div style="font-size:12px;color:var(--txt)">Immediate attention warranted. Recent, frequent, severe incidents with an upward trend. Recommend priority monitoring and field follow-up.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;background:#FFFBEB;border:1px solid rgba(217,119,6,.2);border-radius:6px;padding:10px 14px">
+            <span class="risk rM" style="min-width:60px;justify-content:center">MEDIUM</span>
+            <div style="font-size:12px;color:var(--txt)">Elevated concern. History of incidents or a recent spike. Recommend continued monitoring and proactive engagement with field offices.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;background:#F0FDF4;border:1px solid rgba(21,128,61,.15);border-radius:6px;padding:10px 14px">
+            <span class="risk rL" style="min-width:60px;justify-content:center">LOW</span>
+            <div style="font-size:12px;color:var(--txt)">Relatively calm based on available data. Does not mean risk-free — data coverage gaps may understate actual conditions.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="h3" style="margin-bottom:8px">The county dossier — a briefing for each hotspot</div>
+        <div class="card navy" style="padding:14px;margin-bottom:10px">
+          <div class="ct">When an officer clicks on a high-risk county, they see:</div>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px;font-size:12px;color:rgba(255,255,255,.7)">
+            <div>📊 <b style="color:rgba(255,255,255,.9)">Incident timeline</b> — incidents and fatalities by month for that county over the selected period</div>
+            <div>📋 <b style="color:rgba(255,255,255,.9)">Recent verified incidents</b> — table of HRD and ACLED events from that location with dates, types, and notes</div>
+            <div>🎯 <b style="color:rgba(255,255,255,.9)">Main drivers</b> — which factors are pushing the risk score up (e.g. "Three mass-casualty events in the last 30 days")</div>
+            <div>❓ <b style="color:rgba(255,255,255,.9)">Uncertainty notes</b> — flags when data coverage may be incomplete, so officers do not over-interpret a low score</div>
+            <div>✅ <b style="color:rgba(255,255,255,.9)">Recommended follow-up</b> — suggested actions based on the pattern identified (e.g. "Verify with [field office] — no reports received in 14 days")</div>
+          </div>
+        </div>
+        <div class="h3" style="margin-bottom:8px">Two data sources, cross-verified</div>
+        <div class="g2" style="gap:8px">
+          <div class="card un" style="padding:12px">
+            <div class="ct">🗃️ UNMISS HRD CivCas</div>
+            <div class="cb" style="margin-top:4px">Internal verified casualty records — deep on detail, limited by field reporting capacity in remote areas.</div>
+          </div>
+          <div class="card" style="padding:12px;border-left:3px solid var(--amb)">
+            <div class="ct">🌐 ACLED Database</div>
+            <div class="cb" style="margin-top:4px">Armed Conflict Location &amp; Event Data — broader geographic coverage, different methodology and sourcing.</div>
+          </div>
+        </div>
+        <div class="notice amb" style="margin-top:10px"><div class="ni">⚠️</div><div><div class="nt">Important caveat</div><div class="nb">Risk scores are <b>analytical aids</b>, not predictions. They reflect what the data shows — not what is definitely happening. Officers apply contextual knowledge to interpret them. Low scores in areas with limited reporting coverage do not mean those areas are safe.</div></div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:14px">
+      <div class="h3" style="margin-bottom:8px">Seasonality — a South Sudan-specific factor</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+        <div style="background:#FFFBEB;border:1px solid rgba(217,119,6,.2);border-radius:6px;padding:10px;text-align:center"><div style="font-size:11px;font-weight:700;color:var(--amb);margin-bottom:4px">☀️ Dry Season</div><div style="font-size:10px;color:var(--mut)">Nov–Mar. Increased mobility, inter-communal cattle raiding. Historically higher incident rates in Jonglei, Lakes.</div></div>
+        <div style="background:var(--un-p);border:1px solid rgba(0,114,188,.15);border-radius:6px;padding:10px;text-align:center"><div style="font-size:11px;font-weight:700;color:var(--un-d);margin-bottom:4px">🌧️ First Rains</div><div style="font-size:10px;color:var(--mut)">Apr–May. Transition period. Road access reduces. Some areas become temporarily isolated from reporting.</div></div>
+        <div style="background:var(--grn-bg);border:1px solid var(--grn-b);border-radius:6px;padding:10px;text-align:center"><div style="font-size:11px;font-weight:700;color:var(--grn);margin-bottom:4px">🌿 Rainy Season</div><div style="font-size:10px;color:var(--mut)">Jun–Sep. Flooding limits movement. UNMISS patrol capacity reduced. Data gaps more likely in remote areas.</div></div>
+        <div style="background:#f5f0ff;border:1px solid rgba(107,78,155,.2);border-radius:6px;padding:10px;text-align:center"><div style="font-size:11px;font-weight:700;color:#6b4e9b;margin-bottom:4px">🍂 Late Rains</div><div style="font-size:10px;color:var(--mut)">Oct–Nov. Transition back. Historically sees a secondary spike in some areas as mobility returns.</div></div>
+      </div>
+    </div>
+
+    <!-- EARLY WARNING SCREENSHOTS -->
+    <div class="scr-section">
+      <div class="scr-lbl">📸 Screenshots — early warning system in action (click to open full size)</div>
+      <div class="scr-hint">💡 These screenshots show the system working on real data. Open each one and zoom in to see individual county risk scores, the factors driving each score, the seasonality adjustment, and the side-by-side ACLED vs HRD data comparison.</div>
+      <div class="scr-g s2">
+        <div class="scr-item" onclick="openLB('images/screenshots/Early warning 1.png','Early Warning main view — the ranked county list on the left shows all counties colour-banded HIGH / MEDIUM / LOW with their composite risk scores. The map on the right plots the same data geographically. Clicking any county opens its full dossier: incident timeline, main risk drivers, recent HRD and ACLED events, and recommended follow-up actions. Zoom in to read the county scores and risk band labels.')">
+          <img src="images/screenshots/Early warning 1.png" alt="Early Warning main view" class="tall">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Early Warning — county risk scores and map<em>Ranked county list with HIGH / MEDIUM / LOW bands · geographic risk map · click any county for its full dossier with incident timeline, main drivers, and recommended follow-up</em></div>
+        </div>
+        <div class="scr-item" onclick="openLB('images/screenshots/Easrly Warning Hotspot.png','Early Warning hotspot view — counties with the highest recent incident density highlighted on the South Sudan map with risk score overlays. The shading intensity reflects the composite risk score. This view is designed for quick briefing use — the most urgent counties stand out immediately. Zoom in to read county names and their associated scores.')">
+          <img src="images/screenshots/Easrly Warning Hotspot.png" alt="Early Warning hotspot view" class="tall">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Hotspot identification — geographic risk overlay<em>Counties with highest composite risk scores stand out immediately — designed for quick briefing use and priority monitoring decisions</em></div>
+        </div>
+        <div class="scr-item" onclick="openLB('images/screenshots/Early Warning Seasonality.png','Seasonality adjustment panel — shows how South Sudan seasonal conflict patterns are factored into each county risk score. The dry season (Nov–Mar) historically drives cattle raiding in Jonglei and Lakes; the rainy season (Jun–Sep) reduces UNMISS patrol capacity and increases data gaps in remote areas. Zoom in to see how the seasonal weight is applied per county and how it adjusts the composite score.')">
+          <img src="images/screenshots/Early Warning Seasonality.png" alt="Seasonality adjustment" class="tall">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Seasonality adjustment by county<em>South Sudan-specific dry/rainy season conflict patterns factored into each county score — zoom in to see the seasonal weight applied per region and its effect on the composite risk</em></div>
+        </div>
+        <div class="scr-item" onclick="openLB('images/screenshots/Early Warning ACLED HRD data deconfliction.png','ACLED and HRD data comparison within Early Warning — side-by-side view of ACLED conflict events and internal HRD records for the same county and period. The system highlights cases where one dataset shows incidents the other does not — these discrepancies affect the confidence of the risk score and are flagged so officers can investigate. Zoom in to see matched and unmatched records and the confidence indicators.')">
+          <img src="images/screenshots/Early Warning ACLED HRD data deconfliction.png" alt="ACLED HRD comparison in Early Warning" class="tall">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">ACLED vs HRD data — coverage comparison<em>Side-by-side of external conflict data and internal HRD records for the same county — discrepancies flagged for officer investigation and factored into score confidence</em></div>
+        </div>
+      </div>
+      <div class="scr-what"><b>What to look for when you zoom in:</b> the five component scores (frequency, recency, severity, trend, seasonality) that combine into each county's composite risk score · the colour-coded risk bands and whether the trend arrow is up or down · in the seasonality view, how the seasonal weight differs between Jonglei (high dry-season risk) and Equatoria states · and in the ACLED comparison, the count of events present in one dataset but absent from the other — those are the investigation leads.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECTION DIVIDER 4 — ACLED & OSINT ════════════════════════ -->
+<section class="slide sec-bg" id="s-sec4">
+  <div class="sec-num">06</div>
+  <div class="sec-ey">Section 6 of 6</div>
+  <div class="sec-title">ACLED &amp; OSINT</div>
+  <div class="sec-line"></div>
+  <div class="sec-sub">Cross-referencing ACLED conflict event data against HRD records to identify deconfliction gaps, corroborate field reports, and strengthen the evidentiary base for human rights documentation.</div>
+</section>
+
+<!-- ══ SLIDE 12 — ACLED & DECONFLICTION ═════════════════════════ -->
+<section class="slide" id="s12">
+  <div class="ey">Module 05 · ACLED Analysis &amp; Deconfliction</div>
+  <div class="h1">Connecting UNMISS HRD records with external conflict data</div>
+  <div class="lede">The Armed Conflict Location &amp; Event Data (ACLED) project independently records conflict events across South Sudan. This module allows officers to <b>explore ACLED data</b> and systematically <b>cross-reference it against HRD records</b> — identifying gaps in coverage on both sides.</div>
+  <div class="sc">
+    <div class="g2" style="margin-bottom:14px">
+      <div>
+        <div class="h3" style="margin-bottom:8px">Why deconfliction matters for HRD</div>
+        <div class="card amb" style="margin-bottom:10px;padding:13px">
+          <div class="ct">The coverage gap problem</div>
+          <div class="cb" style="margin-top:5px">ACLED and UNMISS HRD draw from different sources: ACLED from media, civil society, and field networks; HRD from field offices, direct witnesses, and UN system partners. Neither captures everything. <b>Incidents in one dataset may be absent from the other</b> — and understanding that gap is operationally important.</div>
+        </div>
+        <div class="h3" style="margin-bottom:8px">The ACLED Explorer sub-module</div>
+        <div class="card" style="padding:13px;margin-bottom:10px">
+          <div class="ct">Browse and filter ACLED data locally</div>
+          <div class="cb" style="margin-top:5px">ACLED data for South Sudan is downloaded and stored in the local database — officers can filter, chart, and analyse it without internet access and without sharing HRD records externally. Filter by: date, state, county, event type (battle, explosion, violence against civilians, protest), fatalities, and actor group.</div>
+        </div>
+        <div class="notice un"><div class="ni">🌐</div><div><div class="nt">ACLED data is public — HRD data stays private</div><div class="nb">ACLED is openly published data. The deconfliction tool compares it against HRD records locally — HRD incident details are never sent to ACLED or any external system.</div></div></div>
+      </div>
+      <div>
+        <div class="h3" style="margin-bottom:8px">The Cross-Reference tool — finding the gaps</div>
+        <div class="steps">
+          <div class="step"><div class="st-track"><div class="st-dot">1</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Select a time period and area</div><div class="st-desc">Officer defines the scope: e.g. Q1 2024, Jonglei State — the tool loads matching incidents from both databases.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">2</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">Automated matching by date, location, event type</div><div class="st-desc">The tool attempts to match ACLED events to HRD incidents using date proximity, location (county/payam level), and event type. Confidence scores are assigned to each match.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">3</div><div class="st-line"></div></div><div class="st-body"><div class="st-title">AI-assisted review of ambiguous matches</div><div class="st-desc">For uncertain cases, an AI model reads both event descriptions and gives a match recommendation — which the officer accepts or overrides.</div></div></div>
+          <div class="step"><div class="st-track"><div class="st-dot">4</div><div class="st-line"></div></div><div class="st-body" style="padding-bottom:0"><div class="st-title">Gap report generated</div><div class="st-desc">A summary shows: events in ACLED not matched to any HRD record (potential coverage gaps for HRD); HRD incidents with no corresponding ACLED event (HRD records ACLED missed).</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:16px">
+      <div class="h3" style="margin-bottom:12px">Example — deconfliction result summary</div>
+      <div class="g4" style="margin-bottom:12px">
+        <div style="background:var(--un-p);border:1px solid rgba(0,114,188,.2);border-radius:6px;padding:12px;text-align:center">
+          <div style="font-size:1.6rem;font-weight:700;color:var(--un);font-family:'JetBrains Mono',monospace">142</div>
+          <div style="font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:3px">ACLED events loaded<br>Q1 2024, all states</div>
+        </div>
+        <div style="background:var(--un-p);border:1px solid rgba(0,114,188,.2);border-radius:6px;padding:12px;text-align:center">
+          <div style="font-size:1.6rem;font-weight:700;color:var(--navy);font-family:'JetBrains Mono',monospace">89</div>
+          <div style="font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:3px">HRD incidents<br>same period</div>
+        </div>
+        <div style="background:var(--grn-bg);border:1px solid var(--grn-b);border-radius:6px;padding:12px;text-align:center">
+          <div style="font-size:1.6rem;font-weight:700;color:var(--grn);font-family:'JetBrains Mono',monospace">64</div>
+          <div style="font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:3px">Confirmed matches<br>(72% of HRD records)</div>
+        </div>
+        <div style="background:var(--red-bg);border:1px solid var(--red-b);border-radius:6px;padding:12px;text-align:center">
+          <div style="font-size:1.6rem;font-weight:700;color:var(--red);font-family:'JetBrains Mono',monospace">25</div>
+          <div style="font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:3px">In ACLED, not in HRD<br>(potential follow-up)</div>
+        </div>
+      </div>
+      <div class="notice amb" style="margin:0"><div class="ni">🔍</div><div><div class="nt">Unmatched ACLED events = actionable intelligence</div><div class="nb">Events that appear in ACLED but not in HRD records are surfaced for officer review — some may represent incidents that HRD field offices did not capture, warranting follow-up with relevant field offices.</div></div></div>
+    </div>
+
+    <!-- ACLED SCREENSHOTS -->
+    <div class="scr-section">
+      <div class="scr-lbl">📸 Screenshots — ACLED deconfliction tools (click to open full size)</div>
+      <div class="scr-hint">💡 These screenshots show both the rule-based deconfliction matching and the AI-powered analysis chat. Zoom in to see the individual match rules, confidence scores, and the AI-generated analytical summaries alongside the charts.</div>
+      <div class="scr-g s2">
+        <div class="scr-item" onclick="openLB('images/screenshots/ACLED HRD Data deconfliction using RegEx.png','ACLED-HRD deconfliction using RegEx pattern matching — the tool displays every matching rule used to cross-reference ACLED events against HRD records. Each rule targets a specific attribute: date proximity, county match, event type similarity. Officers can see exactly why a match was accepted or rejected and override any decision. Matched pairs, unmatched ACLED events, and unmatched HRD records are shown in separate tabs. Zoom in to read the rule descriptions and confidence scores for each match.')">
+          <img src="images/screenshots/ACLED HRD Data deconfliction using RegEx.png" alt="ACLED deconfliction RegEx">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">Deconfliction — transparent rule-based matching<em>Every RegEx rule visible to the officer · match confidence scores per pair · unmatched ACLED events flagged for follow-up · officers can override any match decision</em></div>
+        </div>
+        <div class="scr-item" onclick="openLB('images/screenshots/ACLED chat to analuysis and visualize.png','ACLED analysis with AI chat and visualisation — officer asks a question about ACLED data in the chat panel, the AI generates both a chart and an analytical written summary. All ACLED data is stored locally — no internet connection required during analysis. Officers can ask questions like which armed groups are most active in a given state, or how incident frequencies have changed over a quarter. Zoom in to read the chat exchange and the generated chart labels.')">
+          <img src="images/screenshots/ACLED chat to analuysis and visualize.png" alt="ACLED chat analysis">
+          <div class="scr-zoom-badge">🔍 zoom</div>
+          <div class="scr-cap">ACLED analysis — AI chat with visualisation<em>Ask any question about ACLED data in plain English · AI generates chart and analytical summary · all data stored locally, no internet required during analysis</em></div>
+        </div>
+      </div>
+      <div class="scr-what"><b>What to look for when you zoom in:</b> in the deconfliction view, the rule table showing each criterion used for matching (date within X days, county name match, event type match) and whether each criterion passed or failed for a given pair · the three tabs separating confirmed matches, ACLED-only events, and HRD-only events · and in the AI chat view, the generated chart alongside the written analysis — both produced from the same plain-English question with no manual query-writing required.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 13 — HOW IT WORKS ══════════════════════════════════ -->
+<section class="slide" id="s13">
+  <div class="ey">Under the Hood — In Plain Language</div>
+  <div class="h1">How this tool actually works — no technical background needed</div>
+  <div class="lede">Understanding what the technology does — and what it cannot do — helps officers use it confidently and critically. Here is a plain-language explanation of each component.</div>
+  <div class="sc">
+    <div class="g2" style="margin-bottom:14px">
+      <div>
+        <div class="card" style="padding:14px;margin-bottom:10px">
+          <div style="font-size:20px;margin-bottom:6px">🤖</div>
+          <div class="ct">Local Large Language Models (LLMs)</div>
+          <div class="cb" style="margin-top:5px"><b>What they are:</b> AI systems trained on vast amounts of text that can understand and generate human language. Similar to the technology behind ChatGPT — but running <em>on UNMISS servers</em>, not on external cloud services.<br><br><b>What they do here:</b> Read field reports and extract structured information (dates, locations, victim counts), generate revised SitRep drafts, interpret plain-English questions from officers, and suggest geographic matches for ambiguous location names.<br><br><b>Their limitation:</b> They can produce plausible-sounding but incorrect information ("hallucination"). Every LLM output in this tool is framed as a draft for officer review — never as a verified fact.</div>
+        </div>
+        <div class="card" style="padding:14px">
+          <div style="font-size:20px;margin-bottom:6px">🔍</div>
+          <div class="ct">Natural Language Processing (NLP)</div>
+          <div class="cb" style="margin-top:5px"><b>What it is:</b> Software that reads text and identifies linguistic structures — names, dates, locations, quantities — without needing a full AI model.<br><br><b>What it does here:</b> A faster, lighter-weight first pass over field reports to identify incident boundaries, flag missing 5W elements, and extract dates and location references before sending to the LLM.<br><br><b>Why it matters:</b> NLP is deterministic and fast. It catches clear-cut issues (missing date, no location) reliably, so the LLM is reserved for subtler reasoning tasks.</div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="padding:14px;margin-bottom:10px">
+          <div style="font-size:20px;margin-bottom:6px">📐</div>
+          <div class="ct">Pattern-Matching Rules (Regular Expressions)</div>
+          <div class="cb" style="margin-top:5px"><b>What they are:</b> Precise text-search rules that check for specific patterns — like a date in a particular format, a section header, or verification language.<br><br><b>What they do here:</b> The first layer of QC — checking whether "Comment:" is present, whether a date appears in the expected format, whether certain trigger words (e.g. "reportedly", "allegedly") are used. Fast, reliable, and completely predictable.<br><br><b>Why they come first:</b> Rules catch mechanical formatting issues instantly. AI reasoning only engages where rules cannot decide — which is more efficient and more auditable.</div>
+        </div>
+        <div class="card" style="padding:14px;margin-bottom:10px">
+          <div style="font-size:20px;margin-bottom:6px">🗃️</div>
+          <div class="ct">Local Database (DuckDB)</div>
+          <div class="cb" style="margin-top:5px"><b>What it is:</b> A lightweight, high-performance database that runs entirely on UNMISS machines — no server required, no internet connection needed.<br><br><b>What it stores:</b> All CivCas incident records, ACLED data, geocoder results, map catalogs, and analysis run histories. Everything is stored locally in an encrypted file on UNMISS infrastructure.<br><br><b>Why it matters for confidentiality:</b> No incident data ever leaves the machine without an officer explicitly choosing to export it. There is no cloud component for any sensitive HRD records.</div>
+        </div>
+        <div class="notice grn"><div class="ni">🔐</div><div><div class="nt">Data sovereignty by design</div><div class="nb">The architecture was deliberately designed so that sensitive HRD records never leave UNMISS infrastructure. Cloud AI services are only available as optional extras for non-sensitive processing — and officers choose explicitly when to use them.</div></div></div>
+      </div>
+    </div>
+    <div class="card" style="padding:14px">
+      <div class="h3" style="margin-bottom:10px">The three-layer processing approach — why it is designed this way</div>
+      <div class="flow">
+        <div class="fb" style="background:#f8f9fa"><div class="fi">📐</div><div class="fl">Rules first</div><div class="fs">Fast, reliable, auditable</div></div>
+        <div class="fa">→</div>
+        <div class="fb hl"><div class="fi">🔍</div><div class="fl">NLP second</div><div class="fs">Language structure</div></div>
+        <div class="fa">→</div>
+        <div class="fb" style="background:var(--grn-bg);border-color:var(--grn-b)"><div class="fi">🤖</div><div class="fl">LLM last</div><div class="fs">Reasoning &amp; drafting</div></div>
+        <div class="fa">→</div>
+        <div class="fb" style="background:var(--amb-bg);border-color:var(--amb-b)"><div class="fi">👤</div><div class="fl">Officer always decides</div><div class="fs">Review, edit, approve</div></div>
+      </div>
+      <div style="font-size:12px;color:var(--mut);margin-top:6px">This layered approach means that mechanical issues are caught cheaply and quickly; nuanced reasoning is applied only where needed; and the officer is always the final authority on every output. Nothing is published without deliberate human approval at the end of the chain.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 14 — SAFEGUARDS & CONFIDENTIALITY ══════════════════ -->
+<section class="slide" id="s14">
+  <div class="ey">Safeguards, Confidentiality &amp; Limitations</div>
+  <div class="h1">Built-in protections — what we did and did not compromise on</div>
+  <div class="lede">Designing a tool for sensitive human rights work in a peacekeeping context required explicit decisions about <b>what safeguards are non-negotiable</b>. These are structural — not optional settings.</div>
+  <div class="sc">
+    <div class="g2" style="margin-bottom:14px">
+      <div>
+        <div class="h3" style="margin-bottom:8px">Non-negotiable safeguards</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="card grn" style="padding:13px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><span style="font-size:16px">🔐</span><div class="ct" style="margin:0">Classification ceiling: up to Confidential only</div></div>
+            <div class="cb">The tool is designed and tested for information classified at Confidential level and below. Strictly Confidential records — including names of sources, survivor identities, and protected witness information — are explicitly outside scope and must never be entered into the system.</div>
+          </div>
+          <div class="card grn" style="padding:13px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><span style="font-size:16px">👤</span><div class="ct" style="margin:0">Human review gates at every stage</div></div>
+            <div class="cb">No output — extracted incident, revised SitRep, geocoded location, risk score, or map — moves forward without an officer's deliberate approval. The system cannot auto-publish, auto-send, or auto-submit anything. The review step is structural, not advisory.</div>
+          </div>
+          <div class="card grn" style="padding:13px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><span style="font-size:16px">📝</span><div class="ct" style="margin:0">Full audit trail of every edit</div></div>
+            <div class="cb">Every change to an incident record — who changed what field, from what value to what value, and when — is logged in a tamper-evident audit trail. Officers can see the full history of any record, including AI-generated suggestions and human corrections.</div>
+          </div>
+          <div class="card grn" style="padding:13px">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><span style="font-size:16px">🏠</span><div class="ct" style="margin:0">Local-first architecture</div></div>
+            <div class="cb">All incident data is stored on UNMISS machines only. Local AI models are the default. Cloud AI is an optional configuration for non-sensitive processing — and must be explicitly enabled. Data does not leave UNMISS infrastructure by default.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="h3" style="margin-bottom:8px">Known limitations — what we are honest about</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+          <div class="card red" style="padding:12px">
+            <div class="ct" style="color:var(--red)">AI can hallucinate</div>
+            <div class="cb" style="margin-top:4px">Language models can generate plausible-sounding but factually incorrect output. This is why every AI-generated text in this tool is clearly labelled as a draft and requires officer review before use. Officers must not treat AI output as verified fact.</div>
+          </div>
+          <div class="card red" style="padding:12px">
+            <div class="ct" style="color:var(--red)">Risk scores are not predictions</div>
+            <div class="cb" style="margin-top:4px">The Early Warning model reflects patterns in historical data — it does not predict future events. A high score means "this area has had significant recent violence"; it does not guarantee future incidents. A low score does not mean safety, especially in areas with reporting gaps.</div>
+          </div>
+          <div class="card red" style="padding:12px">
+            <div class="ct" style="color:var(--red)">Geocoding is not always correct</div>
+            <div class="cb" style="margin-top:4px">The geocoder assigns confidence scores precisely because it is not always right. Officers must manually verify all low-confidence matches before using coordinates for official mapping or reporting.</div>
+          </div>
+          <div class="card red" style="padding:12px">
+            <div class="ct" style="color:var(--red)">Prototype status — bugs exist</div>
+            <div class="cb" style="margin-top:4px">This is an active prototype. Features may behave unexpectedly. Officers are encouraged to report issues so they can be fixed before wider rollout. Feedback is the most valuable input the team currently has.</div>
+          </div>
+        </div>
+        <div class="notice amb"><div class="ni">📣</div><div><div class="nt">Your feedback actively shapes this tool</div><div class="nb">Every issue officers report, every feature request raised, and every workflow that does not quite fit has informed the development of this prototype. This is a collaboration — not a finished product handed down.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SLIDE 15 — THE ROAD AHEAD ════════════════════════════════ -->
+<section class="slide" id="s15">
+  <div class="ey">The Road Ahead · Questions &amp; Discussion</div>
+  <div class="h1">Where we go from here — and what we need from colleagues</div>
+  <div class="lede">This prototype has been built <em>by</em> UNMISS HRD <em>for</em> UNMISS HRD — and its next phase depends on what colleagues tell us works, what doesn't, and what is missing from their daily workflows.</div>
+  <div class="sc">
+    <div class="g2" style="margin-bottom:16px">
+      <div>
+        <div class="h3" style="margin-bottom:8px">Current status — April 2026</div>
+        <div class="card" style="padding:14px;margin-bottom:10px">
+          <div class="kv"><div class="kk">Phase</div><div class="kv-v">Internal piloting within UNMISS HRD — active use by Information Management Cell and select officers</div></div>
+          <div class="kv"><div class="kk">Modules live</div><div class="kv-v">All five modules operational. SitRep QC, CivCas ingest, Geocoder, and Early Warning have completed initial testing cycles</div></div>
+          <div class="kv"><div class="kk">Data scope</div><div class="kv-v">HRD CivCas database from 2020 to present; ACLED South Sudan data updated quarterly</div></div>
+          <div class="kv"><div class="kk">Classification</div><div class="kv-v">Up to Confidential. No Strictly Confidential records processed</div></div>
+          <div class="kv"><div class="kk">Access</div><div class="kv-v">UNMISS HRD staff — internal, via browser on UNMISS network. No external access</div></div>
+        </div>
+        <div class="h3" style="margin-bottom:8px">What shaped this prototype</div>
+        <div class="notice grn" style="margin-bottom:8px"><div class="ni">💬</div><div><div class="nb">Officer feedback on repetitive daily workflows — particularly the time cost of formatting checks and location matching — drove the choice of which modules to build first.</div></div></div>
+        <div class="notice un"><div class="ni">📊</div><div><div class="nb">The Early Warning module was requested specifically because the data existed — years of CivCas records — but the analytical infrastructure to use it systematically did not.</div></div></div>
+      </div>
+      <div>
+        <div class="h3" style="margin-bottom:8px">What comes next — planned improvements</div>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:12px">
+          <div class="card" style="padding:12px;border-left:3px solid var(--un)">
+            <div class="ct">📱 Broader officer access</div>
+            <div class="cb" style="margin-top:3px">Extending access beyond the IM Cell to all HRD officers, with role-based permissions appropriate to each function (field office, division, management).</div>
+          </div>
+          <div class="card" style="padding:12px;border-left:3px solid var(--un)">
+            <div class="ct">🌐 SGBV and thematic tracking modules</div>
+            <div class="cb" style="margin-top:3px">Dedicated modules for SGBV tracker updates and thematic report drafting — applying the same QC and extraction logic to specialised reporting streams.</div>
+          </div>
+          <div class="card" style="padding:12px;border-left:3px solid var(--un)">
+            <div class="ct">📤 Integration with HRD reporting workflows</div>
+            <div class="cb" style="margin-top:3px">Enabling direct export from the tool into standard HRD report templates — reducing the copy-paste step between the tool and official documents.</div>
+          </div>
+          <div class="card" style="padding:12px;border-left:3px solid var(--un)">
+            <div class="ct">🔄 Automated weekly digest</div>
+            <div class="cb" style="margin-top:3px">A scheduled weekly summary — top hotspots, major movements in CivCas data, ACLED deconfliction gaps — delivered to relevant HRD officers automatically.</div>
+          </div>
+        </div>
+        <div class="notice amb"><div class="ni">🙋</div><div><div class="nt">What we need from colleagues today</div><div class="nb">Use the tool on a real report this week. Tell us: what did it get right? What did it miss? What would have saved you time that it didn't do? That feedback is the roadmap.</div></div></div>
+      </div>
+    </div>
+    <div class="card navy" style="padding:22px;text-align:center">
+      <div style="font-family:'Newsreader',Georgia,serif;font-size:1.5rem;color:rgba(255,255,255,.95);margin-bottom:10px">Thank you for your attention</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.6);max-width:60ch;margin:0 auto 20px">This prototype exists because the officers of UNMISS HRD do extraordinary work under extraordinary constraints. The goal is simply to give that work a better toolkit.</div>
+      <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap">
+        <div style="text-align:center"><div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Questions &amp; discussion</div><div style="font-size:13px;color:rgba(255,255,255,.85)">Open floor — all questions welcome</div></div>
+        <div style="width:1px;background:rgba(255,255,255,.15)"></div>
+        <div style="text-align:center"><div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Contact</div><div style="font-size:13px;color:rgba(255,255,255,.85)">Mafizul Islam — UNMISS HRD IM Cell</div></div>
+        <div style="width:1px;background:rgba(255,255,255,.15)"></div>
+        <div style="text-align:center"><div style="font-size:11px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">Classification</div><div style="font-size:13px;color:rgba(255,255,255,.85)">Confidential — UNMISS internal</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ SLIDE — THANK YOU ══════════════════════════════════════════ -->
+<section class="slide spk-bg" id="s16">
+  <div class="spk-emblem">✦</div>
+  <div class="spk-slide-ey">29 April 2026 · UNMISS HRD · Peacekeeping Innovation Moments</div>
+  <div style="font-family:'Newsreader',Georgia,serif;font-size:3.8rem;font-weight:400;color:#fff;margin-bottom:6px;text-align:center;position:relative;z-index:1;letter-spacing:-.02em">Thank You</div>
+  <div style="font-size:13px;color:rgba(255,255,255,.48);margin-bottom:36px;text-align:center;position:relative;z-index:1;max-width:55ch">Questions and feedback are the roadmap for what comes next.</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;max-width:900px;position:relative;z-index:1">
+
+    <!-- Connect column -->
+    <div style="background:rgba(255,255,255,.07);border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;align-items:center;gap:20px">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,158,219,.8)">Connect with the team</div>
+      <div style="display:flex;gap:28px;justify-content:center;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="background:#fff;border-radius:10px;padding:7px;box-shadow:0 4px 16px rgba(0,0,0,.35)">
+            <div id="qr-ty-musa" style="width:96px;height:96px;border-radius:4px;overflow:hidden"></div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.85)">Musa Gassama</div>
+          <div style="font-size:9px;color:rgba(0,158,219,.7);font-family:'JetBrains Mono',monospace">linkedin.com/in/dr-musa-yerro-gassama-072524254</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="background:#fff;border-radius:10px;padding:7px;box-shadow:0 4px 16px rgba(0,0,0,.35)">
+            <div id="qr-ty-mafizul" style="width:96px;height:96px;border-radius:4px;overflow:hidden"></div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:rgba(255,255,255,.85)">Mafizul Islam</div>
+          <div style="font-size:9px;color:rgba(0,158,219,.7);font-family:'JetBrains Mono',monospace">linkedin.com/in/mafizul</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resources column -->
+    <div style="background:rgba(255,255,255,.07);border-radius:16px;padding:24px 28px;display:flex;flex-direction:column;gap:14px;justify-content:center">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,158,219,.8)">Resources</div>
+      <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:14px 16px">
+        <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px">Quarterly Dashboard</div>
+        <div style="font-size:12px;color:#fff;font-weight:500;margin-bottom:5px">UNMISS HRD Q4 Report Data</div>
+        <div style="font-size:9.5px;color:rgba(0,158,219,.75);font-family:'JetBrains Mono',monospace;word-break:break-all">unmiss-human-rights.github.io/unmiss-hrd-q4-report-data/</div>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:14px 16px">
+        <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px">GitHub Repository</div>
+        <div style="font-size:12px;color:#fff;font-weight:500;margin-bottom:5px">unmiss-human-rights / unmiss-hrd-q4-report-data</div>
+        <div style="font-size:9.5px;color:rgba(0,158,219,.75);font-family:'JetBrains Mono',monospace;word-break:break-all">github.com/unmiss-human-rights/unmiss-hrd-q4-report-data</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+  </main>
+</div>
+
+<button id="btn-p" onclick="go(-1)" title="Previous (←)" aria-label="Previous slide">&#8592;</button>
+<div id="ctr">1 / 19</div>
+<button id="btn-n" onclick="go(1)" title="Next (→)" aria-label="Next slide">&#8594;</button>
+
+<script>
+const TITLES=[
+  "Welcome","Speakers","Links & Resources","Technical Documentation","Two Projects",
+  "Open Data & Dashboards","Quarterly Dashboard","Create Your Own Dashboard",
+  "The Challenge","What It Is Not","Five Modules Overview",
+  "UNMISS Reporting Intelligence","Module 01 · Reporting & QC","Module 01 · QC Walk-Through",
+  "Civilian Casualty Database & Analytics","Module 02 · CivCas Database","Module 02 · CivCas Analytics",
+  "UNMISS HRD GIS Assistant","Module 03 · AI Geocoder","Module 03 · Maps",
+  "Machine Learning Early Warning","Module 04 · Early Warning",
+  "ACLED & OSINT","Module 05 · ACLED & Deconfliction","How It Works","Safeguards & Confidentiality","The Road Ahead","Thank You"
+];
+let cur=0;
+function slides(){return document.querySelectorAll('.slide')}
+function go(d){goTo(cur+d)}
+function updateHash(){history.replaceState(null,'',`#slide-${cur+1}`)}
+function readInitialSlideFromHash(){
+  const m=window.location.hash.match(/^#slide-(\d{1,2})$/);
+  if(!m)return 0;
+  const n=Number(m[1])-1;
+  const total=slides().length;
+  return Number.isInteger(n)&&n>=0&&n<total?n:0;
+}
+function goTo(n){
+  const ss=slides();
+  if(n<0||n>=ss.length)return;
+  if(n!==cur){
+    ss[cur].classList.remove('on');ss[cur].classList.add('out');
+    setTimeout(()=>ss[cur].classList.remove('out'),500);
+    cur=n;ss[cur].classList.add('on');
+  }
+  ss[cur].scrollTop=0;
+  document.getElementById('ctr').textContent=(cur+1)+' / '+ss.length;
+  document.getElementById('pfill').style.width=((cur+1)/ss.length*100)+'%';
+  document.getElementById('pbar').setAttribute('aria-valuemax',String(ss.length));
+  document.getElementById('pbar').setAttribute('aria-valuenow',String(cur+1));
+  document.querySelectorAll('.sb-item').forEach((el,i)=>el.classList.toggle('on',i===cur));
+  document.getElementById('btn-p').disabled=cur===0;
+  document.getElementById('btn-n').disabled=cur===ss.length-1;
+  document.title=`${TITLES[cur]} · UNMISS HRD Innovation Moments`;
+  updateHash();
+}
+const sbi=document.getElementById('sbi');
+TITLES.forEach((t,i)=>{
+  const el=document.createElement('div');
+  el.className='sb-item'+(i===0?' on':'');
+  el.setAttribute('tabindex','0');
+  el.setAttribute('role','button');
+  el.setAttribute('aria-label',`Go to slide ${i+1}: ${t}`);
+  el.innerHTML=`<span class="sb-num">${String(i+1).padStart(2,'0')}</span><span>${t}</span>`;
+  el.onclick=()=>goTo(i);
+  el.onkeydown=(e)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goTo(i)}};
+  sbi.appendChild(el);
+});
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(-1);
+  if(e.key==='PageDown')go(1);
+  if(e.key==='PageUp')go(-1);
+  if(e.key==='Home')goTo(0);
+  if(e.key==='End')goTo(slides().length-1);
+});
+function toggleSB(){
+  document.getElementById('sidebar').classList.toggle('hidden');
+  document.getElementById('stage').classList.toggle('wide');
+  const mobile=window.matchMedia('(max-width:980px)').matches;
+  document.getElementById('btn-p').style.left=(mobile||document.getElementById('sidebar').classList.contains('hidden'))?'14px':'234px';
+}
+function toggleFS(){
+  if(!document.fullscreenElement)document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+}
+function switchTab(btn,pid){
+  const g=btn.closest('.tabs');
+  g.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');
+  const s=btn.closest('.slide')||document;
+  s.querySelectorAll('.tp').forEach(p=>p.classList.remove('on'));
+  const target=s.querySelector(`#${pid}`)||document.getElementById(pid);
+  if(target)target.classList.add('on');
+}
+function toggleDemo(id){document.getElementById(id).classList.toggle('show')}
+document.getElementById('btn-p').disabled=true;
+goTo(readInitialSlideFromHash());
+
+// ── Lightbox ──────────────────────────────────────────────────────────────────
+function openLB(src,cap){
+  document.getElementById('lb-img').src=src;
+  document.getElementById('lb-cap').textContent=cap||'';
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLB(){
+  document.getElementById('lb').classList.remove('open');
+  setTimeout(()=>document.getElementById('lb-img').src='',300);
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLB();});
+
+// ── QR code generation via qrcodejs (davidshimjs) ────────────────────────────
+(function(){
+  var BADGE='<div style="width:116px;height:116px;background:#0072BC;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px"><span style="font-size:36px;font-weight:800;color:#fff;font-family:Georgia,serif">in</span><span style="font-size:9px;color:rgba(255,255,255,.7);letter-spacing:.04em">LinkedIn</span></div>';
+  function fallback(){
+    ['qr-musa','qr-mafizul','qr-ty-musa','qr-ty-mafizul'].forEach(function(id){
+      var el=document.getElementById(id);if(el)el.innerHTML=BADGE;
+    });
+  }
+  var s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+  s.onload=function(){
+    try{
+      var musaUrl='https://www.linkedin.com/in/dr-musa-yerro-gassama-072524254-072524254/';
+      var mafizulUrl='https://www.linkedin.com/in/mafizul/';
+      new QRCode(document.getElementById('qr-musa'),{text:musaUrl,width:116,height:116,colorDark:'#1A2744',colorLight:'#ffffff'});
+      new QRCode(document.getElementById('qr-mafizul'),{text:mafizulUrl,width:116,height:116,colorDark:'#1A2744',colorLight:'#ffffff'});
+      new QRCode(document.getElementById('qr-ty-musa'),{text:musaUrl,width:96,height:96,colorDark:'#1A2744',colorLight:'#ffffff'});
+      new QRCode(document.getElementById('qr-ty-mafizul'),{text:mafizulUrl,width:96,height:96,colorDark:'#1A2744',colorLight:'#ffffff'});
+    }catch(e){fallback();}
+  };
+  s.onerror=fallback;
+  document.head.appendChild(s);
+})();
+</script>
+
+<!-- ── LIGHTBOX ──────────────────────────────────────────────────────────── -->
+<div id="lb" onclick="if(event.target===this)closeLB()" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button type="button" id="lb-close" onclick="closeLB()" aria-label="Close lightbox (Esc)">×</button>
+  <div id="lb-scroll" onclick="event.stopPropagation()">
+    <img id="lb-img" src="" alt="Screenshot — full size view">
+  </div>
+  <div id="lb-meta">
+    <div id="lb-cap"></div>
+    <div id="lb-tip">
+      🔍 Use browser zoom to inspect fine details &nbsp;·&nbsp; <b>Keyboard:</b> Ctrl/Cmd + scroll wheel &nbsp;·&nbsp; <b>Trackpad:</b> pinch to zoom &nbsp;·&nbsp; <b>PC:</b> Ctrl&nbsp;+&nbsp;/&nbsp;Ctrl&nbsp;− &nbsp;·&nbsp; Press <b>Esc</b> to close
+    </div>
+  </div>
+</div>
+</body>
+</html>
